@@ -44,8 +44,8 @@ IDs follow the [Engineering Guide](../../ENGINEERING_GUIDE.md). Each row represe
 | GND-002 | The ground-station UI shall send defined operator commands and display their responses or error states. | Command/response UI test (TBD) |
 | GND-003 | The ground-station UI shall display received telemetry and available connection-status or diagnostic information. | Simulated and live telemetry test (TBD) |
 | GND-004 | The ground-station UI shall record received telemetry with timestamps to an exportable file. | File-output inspection and functional test (TBD) |
-| COM-001 | The communications subsystem shall receive and interpret defined UART messages. | Wired UART test (TST-001 planned) |
-| COM-002 | The communications subsystem shall transmit defined UART response messages. | Wired UART test (TST-001 planned) |
+| COM-001 | The communications subsystem shall receive and interpret defined UART messages. | Wired UART test (TST-001 executed; see traceability) |
+| COM-002 | The communications subsystem shall transmit defined UART response messages. | Wired UART test (TST-001 executed; see traceability) |
 | COM-003 | The communications protocol shall detect corrupted messages according to a specified integrity check. | Fault injection (TBD) |
 | COM-004 | The system shall detect communication loss after a defined timeout and report it to the relevant interface. | Timeout/fault simulation (TBD) |
 | RMT-001 | The remote transceiver shall receive valid FIELDLINK commands and make the decoded command available through a documented project interface. | Remote interface integration test (TBD) |
@@ -77,7 +77,7 @@ These are **additional proposed requirements**, not yet part of the approved v0.
 | Remote to external project | Remote node ↔ target MCU/application | Documented interface (TBD) | Electrical levels, connectors, command/telemetry schema |
 | Logging | UI ↔ file system | Timestamped CSV for tabular telemetry (proposed) | Timestamp source, units, metadata, filenames |
 
-Equipment available for evaluation includes the Arduino Uno R4 WiFi, EBYTE E32-900T20D UART radio modules, CP2102 serial adapter, and Python on the computer. These are **candidates**, not a finalized bill of materials. Verify electrical compatibility and operating requirements against datasheets before wiring.
+**As tested in TST-001:** Arduino Nano attached by USB to Windows COM3 at 9600 baud, with Python/pySerial as the automated test harness. Future radio-integration candidates are EBYTE E32-900T20D modules and a CP2102-class serial adapter; an Uno R4 WiFi was an earlier MCU candidate. The LoRa bill of materials is **not finalized**. Verify electrical compatibility and operating requirements against datasheets before wiring.
 
 ## 5. Nonfunctional Requirements and Constraints
 
@@ -101,8 +101,8 @@ The FIELDLINK ground-station UI is **not a separate project**. Its UI is a defer
 
 | Requirement | Test | Status | Evidence |
 | --- | --- | --- | --- |
-| COM-001 | TST-001 — UART command reception | Not tested | — |
-| COM-002 | TST-001 — UART response transmission | Not tested | — |
+| COM-001 | TST-001 — UART command reception | **Passed for complete command processing (100/100); partial-input isolation not separately evidenced** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [CSV](systems/communications/tests/TST-001_uart/tst001_results.csv) |
+| COM-002 | TST-001 — UART response transmission | **Passed for tested responses** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [Python harness](systems/communications/tests/TST-001_uart/test_UART_100.py) |
 | SYS-001 | TST-002 — LoRa end-to-end exchange (planned) | Not tested | — |
 | GND-001–GND-004 | UI tests (IDs TBD) | Not tested | — |
 | RMT-001–RMT-002 | Remote-node integration tests (IDs TBD) | Not tested | — |
@@ -115,8 +115,8 @@ The test ID `TST-001` is distinct from requirements such as `COM-001`.
 
 1. Review and approve system requirements and subsystem boundaries.
 2. Define architecture, protocol boundaries, and interface contracts.
-3. Implement basic wired UART PING/PONG using a simple ground-station console.
-4. Integrate the LoRa radios and remote transceiver for bidirectional communication.
+3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; remaining archival gaps are described in TST-001.
+4. Review lessons learned and select the embedded-C approach; then integrate the LoRa radios and remote transceiver for bidirectional communication (not yet performed).
 5. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
 6. Add an established-protocol adapter (Modbus first, MAVLink later) when justified, verifying raw and normalized data.
 7. Verify failure handling, test reporting, and reuse with independent projects.
@@ -131,7 +131,7 @@ This is a proposed sequence, not a record of completed implementation. UI and fi
 - [ ] Initial communication fault classification and device diagnostic rules
 - [ ] Modbus/MAVLink adapter value relative to implementation complexity
 - [ ] Ground station UI framework and supported operating systems (deferred)
-- [ ] UART port, framing, baud rate, and voltage/interface assumptions
+- [x] TST-001 wired USB UART port and baud rate documented (COM3, 9600); exact board variant and independent framing/electrical confirmation remain open
 - [ ] RF configuration and operational/environmental constraints
 - [ ] Protocol version, addressing, data integrity, retries, and acknowledgment format
 - [ ] Remote project interface and power arrangement
@@ -147,4 +147,4 @@ This is a proposed sequence, not a record of completed implementation. UI and fi
 | 2026-10-30 | 0.2 | Consolidate UI, ground transceiver, and remote node under FIELDLINK | Align one system baseline with subsystem boundaries |
 | 2026-11-19 | 0.3 proposed | Shift long-term objective to integration, normalized diagnostics, and test evidence | Preserve foundational UART/LoRa learning while leveraging existing standards |
 
-**Review gate:** The owner approved the earlier v0.2 scope in conversation, but the former file was still labeled draft. **The additions in v0.3 are proposed and require explicit review** before treating them as the new technical baseline. Existing TST-001 UART work remains a valid foundational learning experiment; nothing in this proposal represents implemented or verified capabilities.
+**Review gate:** The owner approved the earlier v0.2 scope in conversation, but the former file was still labeled draft. **The additions in v0.3 are proposed and require explicit review** before treating them as the new technical baseline. TST-001 UART was executed separately on 2026-12-15 and the results are linked above; this does not approve proposed v0.3 requirements or establish wireless or adapter capabilities.
