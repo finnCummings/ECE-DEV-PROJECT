@@ -25,7 +25,7 @@ You can also press **`.`** while viewing the repository on GitHub to open the br
 
 For a new project, copy `requirements.md` into the project root. Keep requirement IDs (`SYS-001`, `COM-001`) separate from test IDs (`TST-001`), and update relative links after copying.
 
-### Example organization — not yet executed
+### Example organization (illustrative)
 
 ```text
 projects/
