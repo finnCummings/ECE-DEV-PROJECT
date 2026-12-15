@@ -1,6 +1,6 @@
 # FIELDLINK — Modular Communications and Diagnostics Platform
 
-**Status:** Planning  
+**Status:** Active development — wired UART TST-001 executed; LoRa and adapter/diagnostics stages planned  
 **Project type:** Reusable embedded communications, interoperability, diagnostics, and test platform
 
 ## Mission
@@ -38,23 +38,27 @@ The [requirements](requirements.md) contain proposed **v0.3 additions** for inte
 
 ## Initial development hardware
 
-Candidate hardware from previous experiments: Arduino Uno R4 WiFi, EBYTE E32-900T20D UART LoRa modules, and CP2102 USB-to-UART adapter. Initial ground-side operation uses a PC serial monitor; a Python interface is optional and deferred. Exact voltage levels, pin assignments, operating modes, and configuration will be confirmed against the relevant datasheets before wiring.
+**Actual TST-001 hardware:** Arduino Nano connected to a Windows laptop via USB serial (COM3, 9600 baud). The Python pySerial script was used **only as a repeatable test harness**, not as a graphical operator interface. The precise Nano processor/bootloader configuration and exact flashed firmware bytes were not captured.
+
+**Planned TST-002 equipment:** two EBYTE E32-900T20D UART LoRa modules, a ground-side CP2102-class USB-to-UART interface and the remote Arduino Nano, subject to verification. Other Arduino boards, including Uno R4 WiFi, were earlier candidates, not the TST-001 test article. Validate module supply, voltage/logic compatibility, pin assignments, antennas, frequency and operating configuration before wiring.
 
 ## Current development priority
 
-**Approved focus (2026-10-30):** Establish wired UART and bidirectional LoRa communications first. The graphical user interface remains in scope, but implementation is **deferred** until the communications baseline is functioning and tested. Use a serial monitor for early command-response experiments; no Python GUI is required.
+**TST-001 executed (2026-12-15):** The Nano correctly responded to 100 of 100 automated `PING` exchanges. Manual checks demonstrated normal `PONG` responses, `ERR` for invalid/oversized commands, recovery after malformed input and reset/reconnect. Read the [formal report](systems/communications/tests/TST-001_uart/test_report.md), [raw data](systems/communications/tests/TST-001_uart/tst001_results.csv), [test script](systems/communications/tests/TST-001_uart/test_UART_100.py) and [UART firmware reconstruction](systems/communications/tests/TST-001_uart/tst001_uart.ino).
 
-## First milestone: D03 — Architecture and requirements review
+**Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the committed firmware is explicitly labeled reconstructed.
 
-Document the logical ground-station-to-node architecture, module interfaces, initial requirements, and a **TST-001 wired UART PING/PONG test plan**.
+**Next:** Reflect on Arduino serial-library abstractions and select an embedded-C implementation approach before TST-002. Bidirectional LoRa is **not yet demonstrated**. Keep graphical UI work deferred and proposed v0.3 requirements pending review.
 
-**No FIELDLINK hardware or firmware testing is claimed by this document.**
+## Architecture and requirements review (D03)
+
+The logical architecture and proposed v0.3 requirements exist but await owner review. Successful wired UART testing does not approve new system requirements or verify the wireless end-to-end architecture.
 
 ## Roadmap
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Wired UART PING/PONG; test plan, firmware and evidence | Next implementation milestone |
+| 1 | Wired UART PING/PONG; test plan, firmware and evidence | Executed; 100/100 logged passes; two evidence/archival details outstanding |
 | 2 | Two-way LoRa PING/PONG over ground/remote transceivers | Planned |
 | 3 | Message integrity, ACKs, timeouts, reliability diagnostics and fault injection | Planned |
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
