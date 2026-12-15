@@ -1,7 +1,7 @@
 # TST-001 — Wired UART PING/PONG Test Plan
 
 **Project:** FIELDLINK  
-**Status:** Draft — Not Executed  
+**Status:** Draft — Full Test Not Executed (preliminary TX observation recorded 2026-12-15)  
 **Date:** 2026-10-30  
 **Related requirements:** COM-001, COM-002  
 **Purpose:** Establish a repeatable UART command/response baseline before using LoRa hardware.
@@ -12,7 +12,7 @@ Demonstrate that an embedded node receives defined serial commands and returns t
 
 ## Initial hardware / software
 
-- Arduino Uno R4 WiFi (candidate microcontroller)
+- Arduino Nano (actual selected remote-node controller; exact variant TBD; earlier candidate: Arduino Uno R4 WiFi)
 - USB data cable and computer
 - Arduino-compatible C/C++ development environment
 - Serial Monitor or equivalent terminal
@@ -72,7 +72,9 @@ A serial terminal alone may not support trustworthy per-exchange latency measure
 
 ## Results and evidence
 
-**Not tested.** Later evidence should include:
+**Preliminary TX smoke check:** A readable `FIELDLINK READY` serial message was observed by the operator on 2026-12-15 using an Arduino Nano. See the [preliminary observation](2026-12-15_preliminary_tx_observation.md) and [saved firmware](tst001_uart.ino). This does not verify receive handling or satisfy the full TST-001 acceptance criteria.
+
+**Formal TST-001 has not been executed.** Later evidence should include:
 - firmware source and Git commit;
 - terminal transcript or measurements;
 - actual configuration;
