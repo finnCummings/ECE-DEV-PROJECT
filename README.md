@@ -28,7 +28,7 @@ The engineering cycle here is **define → design → build → test → analyze
 
 | Project | Objective | Status |
 | --- | --- | --- |
-| **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | Requirements update proposed; communications baseline planned |
+| **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | v0.3 requirements pending review; wired UART TST-001 tested (100/100); LoRa planned |
 | **Miniature TBM** | Explore motor control, navigation, autonomy, fault handling, and maintainability on a small robotic testbed; a potential future integration target for FIELDLINK. | Concept |
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
@@ -43,10 +43,10 @@ A graphical ground-station UI is **deferred** until the communications and diagn
 
 ## Current Focus
 
-1. **D03:** Confirm FIELDLINK architecture and review proposed v0.3 requirements; maintain the previously approved v0.2 requirements baseline until reviewed.
-2. **TST-001:** Implement and execute wired UART PING/PONG; record a test report and evidence.
-3. **TST-002 (planned):** Demonstrate bidirectional LoRa communication with verified hardware settings.
-4. Add packet integrity, timeouts, structured records, and a second adapter only after validating the fundamentals.
+1. **TST-001 (executed 2026-12-15):** Wired Arduino Nano UART PING/PONG, manual validation and 100/100 automated exchanges documented in the [test report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md). Separate partial-without-newline evidence and exact flashed sketch archival remain open.
+2. **D03:** Review proposed v0.3 requirements and refine architecture; previously approved v0.2 remains the requirements baseline until reviewed.
+3. **TST-002 (planned):** After a deliberate embedded-C approach review, demonstrate bidirectional LoRa with verified power, logic levels and RF configuration.
+4. Defer packet integrity, timeouts, normalized records, additional adapters and UI until corresponding foundations and requirements are ready.
 
 See the [FIELDLINK architecture](projects/FIELDLINK/architecture.md), [Engineering Guide](ENGINEERING_GUIDE.md), and [documentation templates](templates/).
 
