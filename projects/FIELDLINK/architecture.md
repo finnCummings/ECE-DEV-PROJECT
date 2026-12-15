@@ -2,7 +2,7 @@
 
 **Status:** Draft — pending review of [proposed requirements v0.3](requirements.md)  
 **Date:** 2026-11-19  
-**Current capability:** Planning only; TST-001 is drafted, not executed
+**Current capability:** Arduino Nano wired UART command-response tested (100/100); no LoRa, normalization, diagnostics or UI integration verified
 
 ## Mission and design rationale
 
@@ -67,7 +67,7 @@ A device whose entire power supply disappears cannot necessarily send a fault re
 
 ## Native protocol integration
 
-- **Initial custom serial parser:** small C/C++ PING/PONG and later defined messages; no Python or graphical UI required.
+- **Implemented educational serial parser:** Arduino C/C++ PING/PONG, newline-delimited, 15-byte input limit with discard-until-newline handling; [TST-001 report](systems/communications/tests/TST-001_uart/test_report.md). Python was used for automated verification only; no GUI is required.
 - **LoRa:** bidirectional transport proof using suitable radios, with verified electrical and RF settings.
 - **Modbus (future):** adapter uses a documented device register map and function responses; raw registers have no universal meaning without the map. RTU and TCP transports differ.
 - **MAVLink (future):** adapter uses an existing compatible message-definition decoder to map selected known messages; preserve system/component/message identity and timestamps where available.
@@ -85,7 +85,7 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 
 | Stage | Target | Learning/evidence |
 | --- | --- | --- |
-| TST-001 | Wired UART PING/PONG | Embedded C/C++, parser behavior, configuration, repeatable test report |
+| TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Exact flashed sketch and standalone partial-message test remain open. |
 | TST-002 (planned) | Bidirectional LoRa PING/PONG | RF setup, transport isolation, end-to-end verification |
 | Later | Integrity, sequence numbers, timeouts, retries | Fault injection, diagnostic counts, limits and recovery |
 | Later | Sensor telemetry into normalized records | Typed values, units/scaling, logs and traceability |
@@ -109,6 +109,6 @@ Work should progress through **define → design → build → test → analyze 
 ## Document links
 
 - [Requirements v0.3 proposed](requirements.md)
-- [TST-001 UART test plan](systems/communications/tests/TST-001_uart/test_plan.md)
+- [TST-001 UART test plan](systems/communications/tests/TST-001_uart/test_plan.md) and [completed report](systems/communications/tests/TST-001_uart/test_report.md)
 - Ground-station graphical UI — deferred; subsystem documentation will be added when implementation begins
 - [Repository engineering guide](../../ENGINEERING_GUIDE.md)
