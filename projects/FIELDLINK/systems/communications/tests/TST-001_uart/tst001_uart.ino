@@ -1,30 +1,47 @@
 /*
- * PROJECT:     FIELDLINK
- * TEST ID:     TST-001
- * TEST NAME:   Wired UART PING/PONG — preliminary TX smoke check
- * DATE:        2026-12-15
- * AUTHOR:      Finn Cummings
+ * FIELDLINK - TST-001: Wired UART command-response prototype
+ * Arduino Nano; USB serial; 9600 baud; newline-delimited commands
  *
- * HARDWARE:    Arduino Nano (remote-node controller)
- * BAUD RATE:   9600
- *
- * OBJECTIVE:
- * Confirm basic USB-to-Nano serial transmission before
- * implementing UART reception and PING/PONG parsing.
- *
- * STATUS:      Preliminary TX observed; full TST-001 not verified.
- *
- * NOTE:
- * The observed behavior was reported from the Nano Serial Monitor.
- * This code is a reconstructed copy of the uploaded sketch, with
- * Initialize() renamed to Arduino's required setup() function.
+ * RECONSTRUCTED from the tested implementation discussed with the operator.
+ * This is NOT a byte-for-byte archived copy of the exact flashed sketch.
+ * Operator reported successful manual tests and a 100/100 automated run.
  */
+#include <string.h>
+
+char command[16];                // 15 command bytes + NUL terminator
+byte index = 0;
+bool discardingCommand = false;
 
 void setup() {
-    Serial.begin(9600);  // Initialize serial at 9600 baud
+    Serial.begin(9600);
 }
 
 void loop() {
-    Serial.println("FIELDLINK READY");  // Transmit status line
-    delay(1000);                         // Wait about 1 second
+    if (Serial.available() > 0) {
+        char receivedCharacter = Serial.read();
+
+        if (receivedCharacter == '\n') {
+            if (discardingCommand == false) {
+                command[index] = '\0';
+
+                if (strcmp(command, "PING") == 0) {
+                    Serial.print("PONG\n");
+                } else {
+                    Serial.print("ERR\n");
+                }
+            }
+
+            index = 0;
+            discardingCommand = false;
+        } else if (discardingCommand == true) {
+            // Ignore remaining bytes of an oversized command until newline.
+        } else if (index < sizeof(command) - 1) {
+            command[index] = receivedCharacter;
+            index++;
+        } else {
+            // 16th non-newline byte: reject oversized command once.
+            discardingCommand = true;
+            Serial.print("ERR\n");
+        }
+    }
 }
