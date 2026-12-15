@@ -72,9 +72,9 @@ A small traceability table in the project's requirements document is sufficient 
 
 | Requirement ID | Verification test ID | Result | Evidence |
 | --- | --- | --- | --- |
-| `COM-001` | `TST-001` | Not tested | — |
-| `COM-002` | `TST-001` | Not tested | — |
-| `SYS-001` | `TST-002` (planned) | Not tested | — |
+| `COM-001` | `TST-001` | Passed for tested UART command cases; fragmented-message check outstanding | [TST-001 report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md) |
+| `COM-002` | `TST-001` | Passed for tested UART responses | [TST-001 report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md) |
+| `SYS-001` | `TST-002` (planned) | Not tested (wireless link) | — |
 
 Update results **only after executing tests** and linking actual reports, raw data, or other evidence. Keep engineering logbooks identified by date and descriptive filename; a separate `LOG-NNN` series is unnecessary unless a genuine traceability need emerges. Existing examples labeled `COM-001_uart` should be renamed to `TST-001_uart` when the corresponding test directory is created.
 
