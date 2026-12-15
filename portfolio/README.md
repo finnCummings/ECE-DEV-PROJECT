@@ -2,7 +2,9 @@
 
 Short, interviewer-friendly engineering case studies will live here. Each one will link to original source code, design files, test evidence, and engineering decisions under `projects/`.
 
-**Planned case studies:** FIELDLINK bidirectional UART/LoRa verification; protocol adapter interoperability and normalized diagnostics; reproducible fault-injection and measurement workflows; closed-loop control and later custom-PCB integration.
+**First evidence-backed milestone:** [FIELDLINK TST-001 wired UART command/response](../projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md) — Arduino Nano firmware, a Python test harness, 100/100 logged PING/PONG responses and documented manual rejection/recovery checks. The exact flashed sketch and a standalone partial-command test remain to be archived.
+
+**Future case studies:** bidirectional LoRa, protocol adapter interoperability and normalized diagnostics, fault injection, closed-loop control and later custom-PCB integration.
 
 A strong case study should show the requirement, design choice, implementation, as-tested configuration, raw evidence, failure investigation, and what changed after testing. The goal is to demonstrate engineering reasoning, embedded C/C++ ability, test methods, and maintainability—not simply a list of features. Existing standards such as MAVLink and Modbus are integration opportunities, not competitors that must be outperformed.
 
