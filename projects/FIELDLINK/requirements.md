@@ -104,7 +104,8 @@ The FIELDLINK ground-station UI is **not a separate project**. Its UI is a defer
 | COM-001 | TST-001 — UART command reception | **CLOSED — 100/100 wired complete command processing; partial-input isolation not evidenced on TST-001 hardware** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [CSV](systems/communications/tests/TST-001_uart/tst001_results.csv) |
 | COM-002 | TST-001 — UART response transmission | **CLOSED — passed for tested wired responses** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [Python harness](systems/communications/tests/TST-001_uart/test_UART_100.py) |
 | SYS-001 | TST-002 — LoRa end-to-end exchange | **Partially verified:** 100/100 wireless PING/PONG plus manual partial-command/recovery PASS; application telemetry and RF conditions not tested | [Report](systems/communications/tests/TST-002_lora/test_report.md) · [CSV](systems/communications/tests/TST-002_lora/tst002_results.csv) |
-| GND-001–GND-004 | UI tests (IDs TBD) | Not tested | — |
+| TST-003 status prototype | One-shot console/serial-monitor status exchange (not a standalone v0.3 requirement) | **Manual functional PASS:** state-dependent READY/STANDBY, ACK state changes, and ground-side two-second NO SIGNAL timeout. Does not verify full GUI, transport-fault diagnostics, or actual health. | [Report](systems/communications/tests/TST-003_status/test_report.md) · [Original sources](systems/communications/tests/TST-003_status/sysStatus_test.ino) |
+| GND-001–GND-004 | UI tests (IDs TBD) | Not tested as graphical UI requirements; TST-003 uses a one-shot Python CLI only | — |
 | RMT-001–RMT-002 | Remote-node integration tests (IDs TBD) | Not tested | — |
 | SYS-002, COM-003, COM-004 | Tests TBD | Not tested | — |
 | SYS-003, SYS-004, DIA-001, DIA-002, ADP-001 | Adapter/diagnostics verification TBD; approved v0.3 scope | Not tested | — |
@@ -117,10 +118,11 @@ The test ID `TST-001` is distinct from requirements such as `COM-001`. **TST-001
 2. Define detailed electrical interfaces, wire formats, protocol boundaries, and module contracts as future design work within that baseline.
 3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; any missing build metadata and untested wired-only criteria are retained as historical limitations, not active tasks.
 4. **Executed 2026-12-16:** Integrated two LoRa radios with ground-side CP2102 and remote Arduino Nano; 100/100 bidirectional command/response exchanges recorded. Manual no-newline/invalid-concatenation/next-command recovery also passed. Complete radio configuration and application telemetry remain future work.
-5. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
-6. Add an established-protocol adapter (Modbus first, MAVLink later) when justified, verifying raw and normalized data.
-7. Verify failure handling, test reporting, and reuse with independent projects.
-8. Develop the ground-station graphical UI only after the foundations work.
+5. **Executed 2026-12-16:** TST-003 demonstrated remote software READY/STANDBY state, `SET` acknowledgments, state-dependent PING behavior and host-side two-second NO SIGNAL indication, manually verified; not a complete `COM-004` loss-detection diagnostic or telemetry stream.
+6. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
+7. Add an established-protocol adapter (Modbus first, MAVLink later) when justified, verifying raw and normalized data.
+8. Verify failure handling, test reporting, and reuse with independent projects.
+9. Develop the ground-station graphical UI only after the foundations work.
 
 Remaining items are a planned sequence, not a record of completed implementation. UI and firmware modules may be developed in parallel once their interface is agreed.
 
@@ -147,5 +149,6 @@ Remaining items are a planned sequence, not a record of completed implementation
 | 2026-10-30 | 0.2 | Consolidate UI, ground transceiver, and remote node under FIELDLINK | Align one system baseline with subsystem boundaries |
 | 2026-11-19 | 0.3 draft | Shift long-term objective to integration, normalized diagnostics, and test evidence | Preserve foundational UART/LoRa learning while leveraging existing standards |
 | 2026-12-16 | 0.3 approved (D03) | Owner approved D03 architecture and revised FIELDLINK scope | Establish current reviewed requirements baseline; detailed interfaces and tests remain pending |
+| 2026-12-16 | Verification record only | Added TST-003 manual remote-state/one-shot timeout evidence | No requirements revision; demonstrated functionality is narrower than full health/telemetry/GUI requirements |
 
 **Review record:** The owner explicitly approved **D03** on 2026-12-16. This marks v0.3 requirements and the D03 conceptual architecture as the active FIELDLINK scope/design baseline (superseding v0.2); it does **not** approve undocumented low-level designs or demonstrate that untested requirements are met. TST-001 UART was executed separately on 2026-12-15; its specific evidence is linked above. Wireless **PING/PONG** operation has since been demonstrated by TST-002 (see traceability); telemetry, range, adapter, normalization, and diagnostic capabilities remain unverified.
