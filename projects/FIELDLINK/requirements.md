@@ -10,7 +10,7 @@
 
 Design, build, and verify a modular **communications, device-integration, and diagnostic test platform**. FIELDLINK shall exchange messages with independent embedded systems, initially over wired UART and bidirectional LoRa, and later interpret supported external protocols through adapters. The purpose is to support fault isolation, meaningful device-health monitoring, repeatable testing, and traceable portfolio evidence.
 
-FIELDLINK is the **complete integration platform**, comprising ground/remote communications components, transport interfaces, protocol adapters, a normalized data model, and diagnostic/test services. A graphical UI remains a deferred FIELDLINK subsystem. External projects such as a miniature TBM and high-altitude-balloon payload remain independent.
+FIELDLINK is the **complete integration platform**, comprising ground/remote communications components, transport interfaces, protocol adapters, a normalized data model, and diagnostic/test services. A graphical UI remains a deferred FIELDLINK subsystem. External applications and their own control or sensing logic remain independent.
 
 ## 2. Scope and System Boundaries
 
@@ -26,7 +26,7 @@ FIELDLINK is the **complete integration platform**, comprising ground/remote com
 - Verification of individual interfaces and end-to-end behavior.
 
 **Outside FIELDLINK**
-- The miniature TBM's motor controllers, navigation algorithms, sensors, and application-specific control logic.
+- External projects' motor controllers, navigation algorithms, sensors, and application-specific control logic.
 - Any other project's internal implementation and safety controller.
 - Multi-remote-node operation, until requirements and feasibility are reviewed separately.
 - Automatic understanding of unknown or undocumented device data without a protocol definition.
