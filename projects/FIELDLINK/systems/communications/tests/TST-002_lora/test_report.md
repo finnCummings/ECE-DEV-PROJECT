@@ -22,8 +22,8 @@ Extend the wired USB-UART command/response baseline to a laptop → USB-UART →
 | UART | 9600 baud on COM4 and remote SoftwareSerial |
 | Protocol | `PING\n` → `PONG\n`; unknown command → `ERR\n`; startup `FIELDLINK READY` sent wirelessly using `lora.println` |
 | Radio configuration | Actual RF channel/frequency, air rate, power, addressing, firmware version and antenna separation not recorded; hardware appeared interoperable in the successful bench test |
-| Firmware | [reconstructed firmware](tst002_lora.ino), **not** an exact copy of the flashed sketch |
-| Host test script | [reference reconstruction](test_lora_100.py); exact run script not uploaded |
+| Firmware | [tst002_lora.ino](tst002_lora.ino) — **exact source supplied by the operator** as `UART_LoRa_tst.ino` (renamed for repository convention). The actual source uses `char command[32]`, supporting 31 command bytes plus the null terminator. |
+| Host test script | [test_lora_100.py](test_lora_100.py) — **exact executed source supplied by the operator** as `test_LoRa_100.py` (renamed for repository convention). |
 | Raw data | [original user-uploaded CSV](tst002_results.csv) (100 rows) |
 
 ## Recorded automated results
@@ -71,8 +71,9 @@ These times measure the host-observed complete command/response process, not RF 
 
 ## Evidence gaps / next actions
 
-- [ ] Archive exact flashed `.ino`, compile settings and board identifier.
-- [ ] Archive actual executed Python file (current repository script is a reference reconstruction).
+- [x] Archive exact operator-supplied `.ino` and executed Python script under stable repository names (original uploaded names recorded above).
+- [ ] Capture the compile settings, board identifier and binary/firmware commit correspondence if independent reproducibility is required.
+
 - [ ] Record RF frequency/channel, air data rate, radio power, module configuration, range/separation, supply measurements and full wiring photo/schematic.
 - [ ] Save manual invalid-command and reset/reconnect terminal transcripts.
 - [ ] Run a partial-command-without-newline check and later packet integrity/reliability scenarios as separate experiments.
