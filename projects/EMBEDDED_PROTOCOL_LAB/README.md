@@ -1,6 +1,6 @@
 # Embedded Protocol Lab (EPL)
 
-**Status:** Theory-curriculum proposal — requirements pending owner review  
+**Status:** Approved theory curriculum (requirements v0.2); module lessons not yet completed  
 **Parent workspace:** [ECE Development Project](../../README.md)  
 **Practical companion:** [FIELDLINK](../FIELDLINK/)
 
@@ -50,8 +50,8 @@ Module numbering restarts at `MOD_001` inside each protocol. For cross-project d
 
 No module requires separate experiments, test reports, working firmware, measurements, or hardware purchases. Those activities belong in FIELDLINK; module pages may *reference* FIELDLINK results without confusing theory comprehension with implementation verification.
 
-See [theory module template](module_template.md) and [draft requirements](requirements.md).
+See [approved theory module template](module_template.md) and [requirements v0.2](requirements.md).
 
 ## Review boundary
 
-Curriculum folders are **draft teaching outlines**, not completed coursework. Owner approval of EPL requirements is still pending; D03 approval applies to FIELDLINK only.
+**Owner approval recorded 2026-12-16:** Requirements v0.2 and the protocol → `MOD_###` curriculum structure are approved. Curriculum folders remain **teaching outlines**, not completed coursework. FIELDLINK's D03 approval is separate.
