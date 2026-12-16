@@ -37,7 +37,7 @@ The user-uploaded CSV has 100 numbered trials, each with response `PONG` and `Pa
 | Fail | 0 |
 | Observed success | 100% |
 | Mean end-to-end round trip | 482.487 ms |
-| Median end-to-end round trip | 482.374 ms |
+| Median end-to-end round trip | 482.226 ms |
 | Minimum | 481.074 ms |
 | Maximum | 493.071 ms |
 | Sample standard deviation | 1.466 ms |
