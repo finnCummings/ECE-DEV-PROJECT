@@ -1,8 +1,8 @@
 # Embedded Protocol Lab — Learning Requirements
 
 **Project:** Embedded Protocol Lab (EPL)  
-**Status:** Draft — Pending Review  
-**Revision:** 0.2 proposed (revises 0.1 hands-on lab proposal)  
+**Status:** Reviewed — Approved Initial Baseline  
+**Revision:** 0.2 approved (supersedes 0.1 hands-on lab proposal)  
 **Date:** 2026-12-16  
 **Companion practical project:** [FIELDLINK](../FIELDLINK/)
 
@@ -18,7 +18,7 @@ Develop undergraduate-level understanding of UART, SPI, I²C, GPIO/interrupts, t
 
 FIELDLINK records may be cross-linked when a concept is applied there. A completed FIELDLINK test does not automatically complete a theory module, and a completed theory module does not verify FIELDLINK hardware.
 
-## 3. Draft learning requirements
+## 3. Approved learning requirements
 
 | ID | Requirement | Evidence / assessment |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ FIELDLINK records may be cross-linked when a concept is applied there. A complet
 | EPL-007 | EPL shall not require separate hardware labs, firmware implementations, or experiment reports for module completion; link FIELDLINK practical evidence when useful. | Completion criteria and cross-reference |
 | EPL-008 | Hardware-specific facts, addresses and timing assumptions shall cite the exact applicable device/datasheet; distinguish fixed peripheral addresses from illustrative SRAM storage. | Technical review |
 
-The curriculum is proposed for approval; topics and assessment depth may evolve without adding unnecessary practical gates.
+This approved curriculum establishes theory-focused learning outcomes. Topics and assessment depth may evolve through documented revisions without adding unnecessary practical gates.
 
 ## 4. Module assessment
 
@@ -39,10 +39,10 @@ Module completion is based on concept explanation, accurate calculation, annotat
 
 ## 5. Review checklist
 
-- [ ] Approve theory-only scope and FIELDLINK-as-practical boundary.
-- [ ] Approve protocol → `MOD_###` organization.
-- [ ] Approve module template and learning requirements EPL-001 through EPL-008.
-- [ ] Select first module (recommended: UART/MOD_001).
+- [x] Approve theory-only scope and FIELDLINK-as-practical boundary (2026-12-16).
+- [x] Approve protocol → `MOD_###` organization (2026-12-16).
+- [x] Approve module template and learning requirements EPL-001 through EPL-008 (2026-12-16).
+- [ ] Begin first module (recommended: UART/MOD_001; curriculum approval does not indicate completion).
 
 ## 6. Change record
 
@@ -50,5 +50,6 @@ Module completion is based on concept explanation, accurate calculation, annotat
 | --- | --- | --- |
 | 2026-12-16 | 0.1 draft | Initial independent hands-on protocol lab idea |
 | 2026-12-16 | 0.2 proposed | Refocus EPL on collegiate-level theory modules; FIELDLINK provides practical implementation |
+| 2026-12-16 | 0.2 approved | Owner approved theory-only scope, protocol/module hierarchy, template and EPL-001–EPL-008 as initial baseline |
 
-**Approval gate:** This requirements revision remains a draft pending owner approval.
+**Approval record:** The owner explicitly approved the proposed EPL v0.2 theory curriculum on 2026-12-16. The learning requirements and theory module structure are now the approved initial baseline. Existing modules remain draft lesson outlines and are not represented as completed coursework.
