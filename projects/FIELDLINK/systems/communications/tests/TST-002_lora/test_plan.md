@@ -87,4 +87,5 @@ TST-001 used Arduino `Serial` abstractions. Before flashing TST-002 firmware, de
 - 2026-12-15: Draft test plan created after successful TST-001.
 - 2026-12-16: Operator reported successful RF PING/PONG, startup message over RF, invalid-command rejection, and reset/reconnect recovery.
 - 2026-12-16: Uploaded [100-trial CSV](tst002_results.csv) confirms 100/100 `PONG` responses, mean 482.487 ms, max 493.071 ms; see [formal report](test_report.md).
-- Remaining open items: exact flashed code and original run script; actual frequency/channel, RF rate, range and power/current configuration; application telemetry; exact delimiter check and partial-message test.
+- Original source files were supplied and committed on 2026-12-16: [Arduino Nano code](tst002_lora.ino) (uploaded as `UART_LoRa_tst.ino`) and [Python test code](test_lora_100.py) (uploaded as `test_LoRa_100.py`). The firmware uses a **32-byte command buffer (31-character maximum)**, rather than the earlier reconstructed 16-byte buffer.
+- Remaining open items: board compile/settings and traceability to the flashed binary; actual frequency/channel, RF rate, range and power/current configuration; application telemetry; exact delimiter check and partial-message test.
