@@ -1,18 +1,18 @@
-# SPI — Learning Track
+# SPI — Theory Curriculum
 
-**Project:** [Embedded Protocol Lab](../)  
-**Status:** Draft curriculum — awaiting project requirements approval  
-**Module ID convention:** MOD_001 restarts inside each protocol; cite as SPI-MOD-001 across projects.
+**Status:** Draft learning track — requirements pending approval  
+**Companion practical project:** [FIELDLINK](../../FIELDLINK/)
 
-## Why this track exists
-Study signal/protocol theory, register/datapath mechanics, code interpretation, and hardware/software tradeoffs. **FIELDLINK is the practical lab**, with real firmware and hardware verification tracked there.
+## Modules
 
-## Module sequence
-
-| Module | Topic | Theory outcome |
+| Module | Subject | Understanding milestone |
 | --- | --- | --- |
-| [MOD_001](MOD_001/) | SPI Electrical Interface and Clocked Shifting | Draw a bit transaction for one SPI mode; predict a complete four-signal transfer timing diagram. |
-| [MOD_002](MOD_002/) | SPI Peripheral Registers and Data Path | Trace two simultaneous shifted bytes through SPDR/shift logic to MCU memory; map relevant control/status bits. |
-| [MOD_003](MOD_003/) | Register-Level SPI Transaction and Peripheral Driver | Write a minimal register-driven read/write transaction and annotate command, address, dummy bits if applicable. |
+| [MOD_001](MOD_001/) | SPI Electrical Interface and Clocked Shifting | Explain SCLK, MOSI/MISO, CS, CPOL/CPHA and full duplex. |
+| [MOD_002](MOD_002/) | SPI Peripheral Registers and Data Path | Trace shift registers, status and memory flow. |
+| [MOD_003](MOD_003/) | Register-Level SPI Transaction | Trace register-driven command/response logic. |
 
-Each module follows the [academic module template](../module_template.md). **All modules are proposed theory lessons, not yet marked complete.** Device-specific register details must be checked against the exact hardware datasheet and revision.
+## Structure
+
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `SPI-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+
+**All lessons currently drafts; none marked complete.**
