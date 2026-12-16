@@ -3,7 +3,7 @@
 **Project:** FIELDLINK  
 **Test ID:** TST-002  
 **Execution date:** 2026-12-16 (operator reported)  
-**Status:** **PASS for 100/100 observed bidirectional PING/PONG exchanges**, manual invalid-command and reboot/reconnect observations; test configuration only partially captured  
+**Status:** **PASS for 100/100 observed bidirectional PING/PONG exchanges**, manual invalid-command, partial-command recovery, and reboot/reconnect observations; configuration partially captured  
 **Related:** [test plan](test_plan.md), [TST-001 baseline](../TST-001_uart/test_report.md)
 
 ## Objective
@@ -52,9 +52,21 @@ These times measure the host-observed complete command/response process, not RF 
 | Wireless startup | User changed remote `setup()` to `lora.println("FIELDLINK READY")`; reset yielded expected message on COM4 | PASS (manual) |
 | Invalid commands | Operator confirmed rejection | PASS (manual; transcript not archived) |
 | Remote reset/reconnect | Operator confirmed successful recovery | PASS (manual; method/timing not archived) |
-| Partial command with no delimiter | Not reported | NOT TESTED |
+| Partial command and recovery | `PING` without newline: silence; next `PING\n`: `ERR`; next `PING\n`: `PONG` | **PASS (operator-reported manual check; no raw transcript)** |
 | RF channel / TX power / antenna separation | Not captured | NOT CHARACTERIZED |
 | Range / loss under interference | Not tested | NOT TESTED |
+
+### Supplemental manual partial-command / recovery test (2026-12-16)
+
+Performed by the operator using the **TST-002 LoRa hardware**, not the original TST-001 wired configuration.
+
+| Step | Sent from ground station | Observed | Meaning |
+| --- | --- | --- | --- |
+| 1 | `PING` **without newline** | No response | Incomplete message buffered; parser waits for delimiter. |
+| 2 | `PING\n` | `ERR` | Input concatenated as `PINGPING`, an invalid command; newline clears parser state. |
+| 3 | `PING\n` | `PONG` | Parser recovered and accepted the next complete valid command. |
+
+**PASS (manual operator report).** This confirms no premature dispatch, buffered partial input, invalid-command rejection, and next-command recovery on the wireless setup. No timestamped raw capture was supplied. The parser does **not** implement an incomplete-command timeout. This is TST-002 evidence and does not retroactively verify TST-001's wired test.
 
 ## Engineering interpretation and cautions
 
@@ -73,10 +85,10 @@ These times measure the host-observed complete command/response process, not RF 
 
 - [x] Archive exact operator-supplied `.ino` and executed Python script under stable repository names (original uploaded names recorded above).
 - [ ] Capture the compile settings, board identifier and binary/firmware commit correspondence if independent reproducibility is required.
-
 - [ ] Record RF frequency/channel, air data rate, radio power, module configuration, range/separation, supply measurements and full wiring photo/schematic.
 - [ ] Save manual invalid-command and reset/reconnect terminal transcripts.
-- [ ] Run a partial-command-without-newline check and later packet integrity/reliability scenarios as separate experiments.
+- [x] Partial-command-without-newline and subsequent valid-command recovery checked manually on TST-002 (sequence above).
+- [ ] Future experiments: packet integrity, timeouts, sequence numbers, extended-duration and stressed-radio tests.
 
 ## Comparison to wired baseline
 
