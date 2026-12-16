@@ -1,8 +1,8 @@
 # FIELDLINK — System Requirements
 
 **Project:** FIELDLINK  
-**Status:** Proposed Revision — Pending Review  
-**Revision:** 0.3 (proposed; v0.2 approved previously)  
+**Status:** Reviewed — Approved Baseline (D03)  
+**Revision:** 0.3 (approved; supersedes v0.2)  
 **Date:** 2026-10-30  
 **Scope:** Communications, protocol adapters, normalized diagnostic model, and test infrastructure; graphical UI deferred
 
@@ -51,9 +51,9 @@ IDs follow the [Engineering Guide](../../ENGINEERING_GUIDE.md). Each row represe
 | RMT-001 | The remote transceiver shall receive valid FIELDLINK commands and make the decoded command available through a documented project interface. | Remote interface integration test (TBD) |
 | RMT-002 | The remote transceiver shall accept project-supplied telemetry through the documented interface and transmit it toward the ground station. | Remote telemetry integration test (TBD) |
 
-### Proposed v0.3 requirements — pending approval
+### v0.3 requirements — approved scope; verification pending
 
-These are **additional proposed requirements**, not yet part of the approved v0.2 baseline:
+These requirements were added in revision v0.3 and accepted as part of the **current scope baseline** under D03 on 2026-12-16. Approval establishes intended behavior, **not** implemented or verified capability:
 
 | ID | Requirement | Planned verification |
 | --- | --- | --- |
@@ -107,14 +107,14 @@ The FIELDLINK ground-station UI is **not a separate project**. Its UI is a defer
 | GND-001–GND-004 | UI tests (IDs TBD) | Not tested | — |
 | RMT-001–RMT-002 | Remote-node integration tests (IDs TBD) | Not tested | — |
 | SYS-002, COM-003, COM-004 | Tests TBD | Not tested | — |
-| SYS-003, SYS-004, DIA-001, DIA-002, ADP-001 | Adapter/diagnostics verification TBD; proposed v0.3 | Not tested | — |
+| SYS-003, SYS-004, DIA-001, DIA-002, ADP-001 | Adapter/diagnostics verification TBD; approved v0.3 scope | Not tested | — |
 
 The test ID `TST-001` is distinct from requirements such as `COM-001`.
 
 ## 8. Planned Development Sequence
 
-1. Review and approve system requirements and subsystem boundaries.
-2. Define architecture, protocol boundaries, and interface contracts.
+1. **D03 approved 2026-12-16:** Review and accept requirements v0.3 and the logical architecture baseline.
+2. Define detailed electrical interfaces, wire formats, protocol boundaries, and module contracts as future design work within that baseline.
 3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; remaining archival gaps are described in TST-001.
 4. Review lessons learned and select the embedded-C approach; then integrate the LoRa radios and remote transceiver for bidirectional communication (not yet performed).
 5. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
@@ -122,7 +122,7 @@ The test ID `TST-001` is distinct from requirements such as `COM-001`.
 7. Verify failure handling, test reporting, and reuse with independent projects.
 8. Develop the ground-station graphical UI only after the foundations work.
 
-This is a proposed sequence, not a record of completed implementation. UI and firmware modules may be developed in parallel once their interface is agreed.
+Remaining items are a planned sequence, not a record of completed implementation. UI and firmware modules may be developed in parallel once their interface is agreed.
 
 ## 9. Open Engineering Decisions
 
@@ -145,6 +145,7 @@ This is a proposed sequence, not a record of completed implementation. UI and fi
 | --- | --- | --- | --- |
 | 2026-10-30 | 0.1 | Initial FIELDLINK requirements draft | Establish starting system capabilities |
 | 2026-10-30 | 0.2 | Consolidate UI, ground transceiver, and remote node under FIELDLINK | Align one system baseline with subsystem boundaries |
-| 2026-11-19 | 0.3 proposed | Shift long-term objective to integration, normalized diagnostics, and test evidence | Preserve foundational UART/LoRa learning while leveraging existing standards |
+| 2026-11-19 | 0.3 draft | Shift long-term objective to integration, normalized diagnostics, and test evidence | Preserve foundational UART/LoRa learning while leveraging existing standards |
+| 2026-12-16 | 0.3 approved (D03) | Owner approved D03 architecture and revised FIELDLINK scope | Establish current reviewed requirements baseline; detailed interfaces and tests remain pending |
 
-**Review gate:** The owner approved the earlier v0.2 scope in conversation, but the former file was still labeled draft. **The additions in v0.3 are proposed and require explicit review** before treating them as the new technical baseline. TST-001 UART was executed separately on 2026-12-15 and the results are linked above; this does not approve proposed v0.3 requirements or establish wireless or adapter capabilities.
+**Review record:** The owner explicitly approved **D03** on 2026-12-16. This marks v0.3 requirements and the D03 conceptual architecture as the active FIELDLINK scope/design baseline (superseding v0.2); it does **not** approve undocumented low-level designs or demonstrate that untested requirements are met. TST-001 UART was executed separately on 2026-12-15; its specific evidence is linked above. Wireless, adapter, normalization, and diagnostic capabilities remain unverified.
