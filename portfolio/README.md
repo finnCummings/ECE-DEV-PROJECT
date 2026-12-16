@@ -2,7 +2,7 @@
 
 Short, interviewer-friendly engineering case studies will live here. Each one will link to original source code, design files, test evidence, and engineering decisions under `projects/`.
 
-**First evidence-backed milestone:** [FIELDLINK TST-001 wired UART command/response](../projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md) — Arduino Nano firmware, a Python test harness, 100/100 logged PING/PONG responses and documented manual rejection/recovery checks. The exact flashed sketch and a standalone partial-command test remain to be archived.
+**First evidence-backed milestone:** [FIELDLINK TST-001 wired UART command/response](../projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md) — Arduino Nano firmware, a Python test harness, 100/100 logged PING/PONG responses and documented manual rejection/recovery checks. The original Arduino firmware has been archived; standalone partial-command verification and build settings remain open.
 
 **Second verified milestone:** [FIELDLINK TST-002 LoRa bidirectional PING/PONG](../projects/FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md) — 100/100 measured round trips (mean 482.49 ms) through two radios, plus manually observed reset and invalid-command behavior; RF parameters and range uncharacterized.
 
