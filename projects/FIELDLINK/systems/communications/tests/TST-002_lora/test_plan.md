@@ -2,7 +2,7 @@
 
 **Project:** FIELDLINK  
 **Test ID:** TST-002  
-**Status:** Draft — hardware/configuration verification pending; no radio experiment executed  
+**Status:** Executed 2026-12-16 — 100/100 wireless PING/PONG logged; several configuration/traceability checks remain open  
 **Opened:** 2026-12-15  
 **Related requirements:** SYS-001; supporting COM-001 and COM-002 (wired UART baseline only)
 
@@ -26,14 +26,14 @@ Remote Arduino Nano
  PING -> PONG
 ```
 
-**Not connected / verified yet.** Ground-side computer needs no extra Arduino in the proposed architecture. USB Nano is permitted for programming/debugging, but test evidence must use the RF link, not the existing direct-USB command path.
+**As-tested:** The user confirmed the two-radio connection and a working ground-to-remote PING/PONG exchange over RF. Ground COM4 uses the CP2102 cable; remote Arduino Nano uses SoftwareSerial D2/D3 with a measured 5 V-to-3.3 V TX divider. See the [test report](test_report.md). The laptop requires no extra ground-side Arduino.
 
-## Phase 0 — Equipment and safety gate (do not energize RF yet)
+## Phase 0 — Equipment and safety gate (post-test evidence review)
 
-- [ ] Confirm actual inventory: **two** compatible E32-900T20D modules and matching antennas; USB-to-TTL-UART adapter; Arduino Nano; wires; stable radio power; test instruments if needed.
+- [x] User physically confirmed two E32-900T20D modules, antennas, CP2102 USB-UART adapter, remote Nano, breadboard and power.
 - [ ] Photograph module labels and determine hardware revisions and matching manufacturer manual for each.
 - [ ] Verify **VCC voltage and peak TX current**, including USB/UART adapter regulator capacity and Nano supply limitations.
-- [ ] Verify **UART logic high limits** for both LoRa RXD and TXD, Nano 5 V UART pins, and selected ground USB-UART adapter. Add a suitable level shifter/divider when justified by the particular revision's specifications; do not infer logic safety from VCC rating.
+- [x] User built divider and reported DC measurement of 5 V input / ~3.3 V output on Nano-to-radio TX path; **full signal-integrity characterization remains open**.
 - [ ] Verify common ground, crossed TX-to-RX, M0/M1 mode pin states, AUX status behavior, and safe wiring with power OFF.
 - [ ] Fit compatible antennas **before RF transmission**.
 - [ ] Confirm matching RF region/frequency, channel, air rate, UART rate, packet/addressing mode, FEC/power settings and applicable operating constraints. Avoid assuming module defaults match.
@@ -82,6 +82,9 @@ Remote Arduino Nano
 
 TST-001 used Arduino `Serial` abstractions. Before flashing TST-002 firmware, decide whether to retain them for transport isolation or rewrite the Nano UART driver as a focused register-level embedded C learning step. **Do not expand either choice into a larger redesign.**
 
-## Status/history
+## Results and status history
 
-- 2026-12-15: Draft test plan created. TST-001 previously executed with 100/100 host-logged UART exchanges. No TST-002 radio experiment has been run yet.
+- 2026-12-15: Draft test plan created after successful TST-001.
+- 2026-12-16: Operator reported successful RF PING/PONG, startup message over RF, invalid-command rejection, and reset/reconnect recovery.
+- 2026-12-16: Uploaded [100-trial CSV](tst002_results.csv) confirms 100/100 `PONG` responses, mean 482.487 ms, max 493.071 ms; see [formal report](test_report.md).
+- Remaining open items: exact flashed code and original run script; actual frequency/channel, RF rate, range and power/current configuration; application telemetry; exact delimiter check and partial-message test.
