@@ -43,7 +43,7 @@ A graphical ground-station UI is **deferred** until the communications and diagn
 
 ## Current Focus
 
-1. **TST-001 (executed 2026-12-15):** Wired Arduino Nano UART PING/PONG, manual validation and 100/100 automated exchanges documented in the [test report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md). Separate partial-without-newline evidence and exact flashed sketch archival remain open.
+1. **TST-001 (executed 2026-12-15):** Wired Arduino Nano UART PING/PONG, manual validation and 100/100 automated exchanges documented in the [test report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md). Separate partial-without-newline evidence and board/firmware build configuration remain open; original firmware source is archived.
 2. **D03 (approved 2026-12-16):** FIELDLINK architecture and requirements v0.3 reviewed and accepted as the current scope baseline; implementation details and verification remain separate.
 3. **TST-002 (executed 2026-12-16):** [Bidirectional LoRa PING/PONG test](projects/FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md) — 100/100 recorded ground-to-remote-to-ground exchanges, mean round-trip 482.49 ms, plus manual startup, invalid-command and restart checks. Exact RF parameters, source revisions and range remain open.
 4. Defer packet integrity, timeouts, normalized records, additional adapters and UI until corresponding foundations and requirements are ready.
