@@ -1,0 +1,82 @@
+# TST-002 — Bidirectional LoRa PING/PONG Test Report
+
+**Project:** FIELDLINK  
+**Test ID:** TST-002  
+**Execution date:** 2026-12-16 (operator reported)  
+**Status:** **PASS for 100/100 observed bidirectional PING/PONG exchanges**, manual invalid-command and reboot/reconnect observations; test configuration only partially captured  
+**Related:** [test plan](test_plan.md), [TST-001 baseline](../TST-001_uart/test_report.md)
+
+## Objective
+
+Extend the wired USB-UART command/response baseline to a laptop → USB-UART → LoRa RF → remote Nano → LoRa RF → laptop loop. Demonstrate bidirectional RF commands, startup announcement, negative-command behavior, and 100 consecutive correct responses.
+
+## Actual bench topology (operator reported)
+
+| Endpoint | Equipment / connection |
+| --- | --- |
+| Ground | Windows PC, CP2102 USB-to-UART cable (HIJHYUL listing), COM4, one EBYTE E32-900T20D radio with antenna |
+| Remote | Arduino Nano, SoftwareSerial D2 RX and D3 TX, breadboard, second EBYTE E32-900T20D radio with antenna |
+| Logic | Nano D3 5 V to radio RXD via user-built resistor divider, measured 5 V input / ~3.3 V output; remote radio TXD to Nano D2 |
+| Power | Remote breadboard regulated 5 V; ground adapter's factory-labeled 5 V supply wire reported in use |
+| Mode | M0 and M1 intended tied LOW for normal mode; exact pin-level capture not archived |
+| UART | 9600 baud on COM4 and remote SoftwareSerial |
+| Protocol | `PING\n` → `PONG\n`; unknown command → `ERR\n`; startup `FIELDLINK READY` sent wirelessly using `lora.println` |
+| Radio configuration | Actual RF channel/frequency, air rate, power, addressing, firmware version and antenna separation not recorded; hardware appeared interoperable in the successful bench test |
+| Firmware | [reconstructed firmware](tst002_lora.ino), **not** an exact copy of the flashed sketch |
+| Host test script | [reference reconstruction](test_lora_100.py); exact run script not uploaded |
+| Raw data | [original user-uploaded CSV](tst002_results.csv) (100 rows) |
+
+## Recorded automated results
+
+The user-uploaded CSV has 100 numbered trials, each with response `PONG` and `Pass=True`. No missed responses or recorded timeouts in this run.
+
+| Metric | Value |
+| --- | ---: |
+| Commands / trials | 100 |
+| Pass | 100 |
+| Fail | 0 |
+| Observed success | 100% |
+| Mean end-to-end round trip | 482.487 ms |
+| Median end-to-end round trip | 482.374 ms |
+| Minimum | 481.074 ms |
+| Maximum | 493.071 ms |
+| Sample standard deviation | 1.466 ms |
+
+These times measure the host-observed complete command/response process, not RF propagation delay or MCU execution time. They include USB/serial interfaces, radio buffering and UART transport, and scheduling. A successful 100-trial bench run does not imply guaranteed delivery under other distances, interference, configurations or loads.
+
+### Manual operator-reported tests
+
+| Check | Observation | Assessment |
+| --- | --- | --- |
+| Initial RF command | `PING` returned `PONG` on COM4 | PASS (manual) |
+| Wireless startup | User changed remote `setup()` to `lora.println("FIELDLINK READY")`; reset yielded expected message on COM4 | PASS (manual) |
+| Invalid commands | Operator confirmed rejection | PASS (manual; transcript not archived) |
+| Remote reset/reconnect | Operator confirmed successful recovery | PASS (manual; method/timing not archived) |
+| Partial command with no delimiter | Not reported | NOT TESTED |
+| RF channel / TX power / antenna separation | Not captured | NOT CHARACTERIZED |
+| Range / loss under interference | Not tested | NOT TESTED |
+
+## Engineering interpretation and cautions
+
+- The successful LoRa exchange provides end-to-end evidence of **bidirectional command/response over the tested RF link**.
+- It supports `SYS-001` at the basic communication-proof level; `SYS-001` also mentions **telemetry**, so the full requirement remains **partially verified** pending application telemetry testing.
+- The CSV tests command text after Python `strip()`; exact newline bytes are not independently proven by the recorded CSV.
+- The test harness has no request IDs. Delayed responses could be attributed to the wrong request in adverse conditions; this run recorded no failures.
+- Separate USB-debug and radio-serial paths mean seeing `FIELDLINK READY` over LoRa only after the user's firmware change was expected.
+- RF operation should stay within appropriate regional frequency/power requirements, with antenna attached. Verification of exact settings and module power specifications remains an open hardware record.
+
+## Verification assessment
+
+**TST-002 baseline PASS for observed 100/100 bidirectional command/response tests.** This confirms the implemented bench demonstration; it does not close SYS-001 telemetry, radio range, long-duration reliability, message integrity, or physical deployment requirements.
+
+## Evidence gaps / next actions
+
+- [ ] Archive exact flashed `.ino`, compile settings and board identifier.
+- [ ] Archive actual executed Python file (current repository script is a reference reconstruction).
+- [ ] Record RF frequency/channel, air data rate, radio power, module configuration, range/separation, supply measurements and full wiring photo/schematic.
+- [ ] Save manual invalid-command and reset/reconnect terminal transcripts.
+- [ ] Run a partial-command-without-newline check and later packet integrity/reliability scenarios as separate experiments.
+
+## Comparison to wired baseline
+
+TST-001 had mean host-observed round trip ~12.56 ms; TST-002 measured 482.49 ms. The wireless setup is ~38.4× slower in this configuration; causes cannot be isolated from these measurements alone.
