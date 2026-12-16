@@ -38,17 +38,17 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 ## Initial development hardware
 
-**Actual TST-001 hardware:** Arduino Nano connected to a Windows laptop via USB serial (COM3, 9600 baud). The Python pySerial script was used **only as a repeatable test harness**, not as a graphical operator interface. The precise Nano processor/bootloader configuration and exact flashed firmware bytes were not captured.
+**Actual TST-001 hardware:** Arduino Nano connected to Windows laptop via USB serial (COM3, 9600 baud). Python/pySerial was an automated test harness, not a graphical interface. The exact operator-uploaded Arduino source, executed Python script and CSV are archived; board/bootloader configuration and compiled binary were not captured. TST-001 is **closed without rerun**.
 
-**Actual TST-002 reported hardware:** two EBYTE E32-900T20D LoRa modules with antennas, ground-side CP2102 USB-to-UART cable enumerated as COM4, Arduino Nano remote node with SoftwareSerial D2/D3, breadboard with regulated 5 V and an operator-built 5 V-to-3.3 V divider on Nano TX. A wireless bench PING/PONG path was demonstrated; exact RF configuration, module power-current limits, separation and original firmware revision still need recording. Other Arduino boards, including Uno R4 WiFi, were earlier candidates.
+**Actual TST-002 reported hardware:** two EBYTE E32-900T20D LoRa modules with antennas, ground-side CP2102 USB-to-UART cable enumerated as COM4, Arduino Nano remote node with SoftwareSerial D2/D3, breadboard with regulated 5 V and an operator-built 5 V-to-3.3 V divider on Nano TX. A wireless bench PING/PONG path was demonstrated; the exact operator-supplied firmware and Python source are now archived. RF configuration, module power-current limits, separation and build settings remain insufficiently documented. Other Arduino boards, including Uno R4 WiFi, were earlier candidates.
 
 ## Current development priority
 
-**TST-001 executed (2026-12-15):** The Nano correctly responded to 100 of 100 automated `PING` exchanges. Manual checks demonstrated normal `PONG` responses, `ERR` for invalid/oversized commands, recovery after malformed input and reset/reconnect. Read the [formal report](systems/communications/tests/TST-001_uart/test_report.md), [raw data](systems/communications/tests/TST-001_uart/tst001_results.csv), [test script](systems/communications/tests/TST-001_uart/test_UART_100.py) and [UART firmware reconstruction](systems/communications/tests/TST-001_uart/tst001_uart.ino).
+**TST-001 executed (2026-12-15):** The Nano correctly responded to 100 of 100 automated `PING` exchanges. Manual checks demonstrated normal `PONG` responses, `ERR` for invalid/oversized commands, recovery after malformed input and reset/reconnect. Read the [formal report](systems/communications/tests/TST-001_uart/test_report.md), [raw data](systems/communications/tests/TST-001_uart/tst001_results.csv), [test script](systems/communications/tests/TST-001_uart/test_UART_100.py) and [original Arduino firmware](systems/communications/tests/TST-001_uart/tst001_uart.ino).
 
-**Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the exact original firmware source is now archived; the compiled binary and board settings remain unarchived.
+**TST-001 final disposition — CLOSED:** 100/100 wired test passed and source/data archived. The wired partial-command check, byte-exact framing and build settings were not separately captured. They remain transparently recorded historical limitations, **not additional TST-001 tasks**. A related parser check subsequently passed in TST-002 on different hardware.
 
-**TST-002 executed (2026-12-16):** [LoRa test report](systems/communications/tests/TST-002_lora/test_report.md) and [raw results](systems/communications/tests/TST-002_lora/tst002_results.csv) document 100/100 bidirectional exchanges, with a 482.49 ms mean host-observed round trip. Invalid-command rejection, wireless startup message and restart/reconnect were operator-confirmed. RF configuration, exact flashed source, standalone telemetry requirements and range remain unverified.
+**TST-002 executed (2026-12-16):** [LoRa test report](systems/communications/tests/TST-002_lora/test_report.md) and [raw results](systems/communications/tests/TST-002_lora/tst002_results.csv) document 100/100 bidirectional exchanges, with a 482.49 ms mean host-observed round trip. Invalid-command rejection, wireless startup message and restart/reconnect were operator-confirmed. Partial-command buffering/recovery also passed manually: `PING` without newline → no response; next `PING\n` → `ERR`; next `PING\n` → `PONG`. Exact source files are archived; RF configuration, application telemetry and range remain unverified.
 
 **Next:** Record radio settings and exact test configurations; plan packet-framing and reliability improvements without claiming untested performance. Deep register-level UART/SPI/I²C work belongs in [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and need not block FIELDLINK. Keep the GUI deferred; D03 approval is a scope baseline, not a blanket verification claim.
 
@@ -62,8 +62,8 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Wired UART PING/PONG; test plan, firmware and evidence | Executed; 100/100 logged passes; two evidence/archival details outstanding |
-| 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_report.md) over ground/remote transceivers | **100/100 bench exchanges PASS**; RF settings and reproducibility details outstanding |
+| 1 | Wired UART PING/PONG; test plan, original firmware and evidence | **CLOSED — 100/100 PASS**; known historical evidence limits documented, no rerun planned |
+| 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_report.md) over ground/remote transceivers | **100/100 PASS**, manual partial-input/recovery PASS; RF characterization and telemetry remain future work |
 | 3 | Message integrity, ACKs, timeouts, reliability diagnostics and fault injection | Planned |
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
 | 5 | Second project-specific adapter and common diagnostic engine | Planned |
