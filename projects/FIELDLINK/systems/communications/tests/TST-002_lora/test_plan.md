@@ -2,7 +2,7 @@
 
 **Project:** FIELDLINK  
 **Test ID:** TST-002  
-**Status:** Executed 2026-12-16 — 100/100 wireless PING/PONG logged; several configuration/traceability checks remain open  
+**Status:** Executed 2026-12-16 — 100/100 wireless PING/PONG plus manual incomplete-command/recovery PASS; RF characterization remains open  
 **Opened:** 2026-12-15  
 **Related requirements:** SYS-001; supporting COM-001 and COM-002 (wired UART baseline only)
 
@@ -65,7 +65,7 @@ Remote Arduino Nano
 3. Record any missing/wrong/timeout replies, and distinguish UART/USB failures from possible RF failures.
 4. Create `test_report.md` only with actually observed results and attach immutable dated raw CSV.
 
-## Proposed acceptance criteria (pending hardware bring-up)
+## Acceptance criteria and as-executed status
 
 | Requirement | Proposed threshold | Verification |
 | --- | --- | --- |
@@ -74,7 +74,8 @@ Remote Arduino Nano
 | Repetition | 100 correct responses in 100 complete exchanges at recorded distance/config | Script + raw CSV |
 | Timing | Establish measured round-trip distribution and record outliers; RF timeout threshold TBD before formal test | Host timestamps |
 | Restart recovery | Link responds correctly after endpoint restart and reinitialization | Manual controlled restart |
-| Power/signal compatibility | Supplies and UART levels comply with selected datasheets | Inspection / instrument check |
+| Power/signal compatibility | Supplies and UART levels comply with selected datasheets | Partially captured: 5 V to ~3.3 V divider measured; full datasheet/power verification outstanding |
+| Parser partial-command recovery | No response without newline; concatenated command rejected; next valid command accepted | **PASS — operator-reported manual three-step check** |
 
 **Scope boundary:** A successful TST-002 will support a specific LoRa bidirectional-command demonstration, not establish generalized telemetry, full protocol interoperability, radio range guarantees, or all system requirements.
 
@@ -88,4 +89,5 @@ TST-001 used Arduino `Serial` abstractions. Before flashing TST-002 firmware, de
 - 2026-12-16: Operator reported successful RF PING/PONG, startup message over RF, invalid-command rejection, and reset/reconnect recovery.
 - 2026-12-16: Uploaded [100-trial CSV](tst002_results.csv) confirms 100/100 `PONG` responses, mean 482.487 ms, max 493.071 ms; see [formal report](test_report.md).
 - Original source files were supplied and committed on 2026-12-16: [Arduino Nano code](tst002_lora.ino) (uploaded as `UART_LoRa_tst.ino`) and [Python test code](test_lora_100.py) (uploaded as `test_LoRa_100.py`). The firmware uses a **32-byte command buffer (31-character maximum)**, rather than the earlier reconstructed 16-byte buffer.
-- Remaining open items: board compile/settings and traceability to the flashed binary; actual frequency/channel, RF rate, range and power/current configuration; application telemetry; exact delimiter check and partial-message test.
+- 2026-12-16 supplemental manual parser verification: send `PING` with no newline → no response; then send `PING\n` → `ERR` (buffered `PINGPING`); then send fresh `PING\n` → `PONG`. **PASS**, operator reported, no raw transcript. See [test report](test_report.md).
+- Remaining open items: board compile/settings and correspondence to flashed binary; RF channel/air rate, range and power-current conditions; application telemetry; byte-exact response framing. No further partial-message test is required to close the reported TST-002 manual criterion.
