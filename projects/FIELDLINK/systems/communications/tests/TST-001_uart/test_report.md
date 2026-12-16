@@ -20,7 +20,7 @@ Verify bounded newline-delimited UART command parsing on the remote-node prototy
 | Port | `COM3` as specified in executed Python script |
 | Baud | 9600 |
 | Line format | Newline-terminated commands and responses; conventional 8N1 assumed but not separately measured |
-| Firmware | [`tst001_uart.ino`](tst001_uart.ino), **reconstructed** based on operator-confirmed implementation; original binary/build artifact unavailable |
+| Firmware | [`tst001_uart.ino`](tst001_uart.ino), **exact original operator-uploaded source** (uploaded as `test_UART_100.ino`, preserved here under the stable repository filename); original binary/build artifact unavailable |
 | Host test | [`test_UART_100.py`](test_UART_100.py), user-uploaded source |
 | Raw outcomes | [`tst001_results.csv`](tst001_results.csv), user-uploaded file (100 original rows) |
 | Exact bootloader, cable, build options | Not captured |
@@ -68,13 +68,13 @@ This supports the reported post-reconnect valid/invalid/valid sequence; original
 ## Deviations and limitations
 
 1. No formal independent timing instrumentation or logic-analyzer capture.
-2. The exact firmware sketch uploaded to the Nano was not supplied as a file. The repository version **reconstructs** the tested code from conversation; do not claim binary reproducibility from the archived source alone.
+2. The original operator-supplied firmware file is now archived as [`tst001_uart.ino`](tst001_uart.ino), matching the uploaded `test_UART_100.ino` byte-for-byte. The compiled binary, bootloader choice and IDE build settings are not archived, so bit-for-bit binary reproducibility is not established.
 3. Partial-message behavior has not been separately demonstrated by a captured procedure or transcript.
 4. 8N1 is an expected software configuration; electrical waveform characteristics were not independently measured.
 5. This test confirms USB serial parsing on a Nano, **not** the future ground-station USB-UART adapter or LoRa hardware.
 
 ## Outcome / follow-up
 
-**TST-001 is functionally successful, with 100/100 automated exchanges and manual recovery evidence.** Keep the partial-message criterion open until a deliberate no-newline / fragmented-command test is recorded. For an archival-quality repeat, save the exact flashed sketch, board settings, and a reset-recovery capture.
+**TST-001 is functionally successful, with 100/100 automated exchanges and manual recovery evidence.** Keep the partial-message criterion open until a deliberate no-newline / fragmented-command test is recorded. For an archival-quality repeat, record exact board/processor settings and capture the reset-recovery transcript; the source sketch has now been archived.
 
 The next experiment should be separately planned as TST-002: bidirectional LoRa with suitable power, logic-level, antenna and RF configuration checks. Do not assume wired UART results validate radio performance.
