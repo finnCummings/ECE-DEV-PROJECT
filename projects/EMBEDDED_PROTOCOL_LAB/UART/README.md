@@ -1,19 +1,19 @@
-# UART — Learning Track
+# UART — Theory Curriculum
 
-**Project:** [Embedded Protocol Lab](../)  
-**Status:** Draft curriculum — awaiting project requirements approval  
-**Module ID convention:** MOD_001 restarts inside each protocol; cite as UART-MOD-001 across projects.
+**Status:** Draft learning track — requirements pending approval  
+**Companion practical project:** [FIELDLINK](../../FIELDLINK/)
 
-## Why this track exists
-Study signal/protocol theory, register/datapath mechanics, code interpretation, and hardware/software tradeoffs. **FIELDLINK is the practical lab**, with real firmware and hardware verification tracked there.
+## Modules
 
-## Module sequence
-
-| Module | Topic | Theory outcome |
+| Module | Subject | Understanding milestone |
 | --- | --- | --- |
-| [MOD_001](MOD_001/) | UART Framing and Electrical Signals | Sketch the waveform for ASCII P at 9600 baud; explain the expected waveform and decode its bits. |
-| [MOD_002](MOD_002/) | USART Registers, Hardware Buffering and SRAM | Draw pin → shift register → UDR0 → ISR → RX ring buffer → Serial.read() → command[]; trace one byte without modifying FIELDLINK firmware. |
-| [MOD_003](MOD_003/) | Polling-Based Register-Level UART Driver | Calculate baud-divider setting; trace register-level TX/RX pseudocode and explain how it would reproduce PING/PONG. |
-| [MOD_004](MOD_004/) | Interrupt-Driven UART and Ring Buffers | Analyze an interrupt-driven ring buffer and diagram its interaction with the main loop. |
+| [MOD_001](MOD_001/) | UART Framing and Electrical Signals | Decode 8N1 frames and calculate baud timing. |
+| [MOD_002](MOD_002/) | USART Registers, Hardware Buffering and SRAM | Diagram UART registers, RX ring buffer and application memory. |
+| [MOD_003](MOD_003/) | Polling-Based Register-Level UART Driver | Explain register initialization, status flags and polling code. |
+| [MOD_004](MOD_004/) | Interrupt-Driven UART and Ring Buffers | Trace ISR, circular buffer state and foreground CPU interaction. |
 
-Each module follows the [academic module template](../module_template.md). **All modules are proposed theory lessons, not yet marked complete.** Device-specific register details must be checked against the exact hardware datasheet and revision.
+## Structure
+
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `UART-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+
+**All lessons currently drafts; none marked complete.**
