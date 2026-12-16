@@ -1,6 +1,6 @@
 # FIELDLINK — Modular Communications and Diagnostics Platform
 
-**Status:** Active development — wired UART TST-001 executed; LoRa and adapter/diagnostics stages planned  
+**Status:** D03 approved — architecture and requirements v0.3 baselined; TST-001 tested; LoRa and adapter/diagnostics stages planned  
 **Project type:** Reusable embedded communications, interoperability, diagnostics, and test platform
 
 ## Mission
@@ -34,7 +34,7 @@ FIELDLINK is designed to be **project agnostic**: a sensor payload or future eng
 
 FIELDLINK encompasses ground and remote transport, protocol adapters, normalized records, and diagnostic/test services. A graphical operator UI is a **deferred subsystem**, not required to begin embedded development. External applications remain independent projects.
 
-The [requirements](requirements.md) contain proposed **v0.3 additions** for interoperability and diagnostics, pending owner review. The earlier v0.2 scope was approved in conversation; new technical requirements are not yet baselined. See [architecture.md](architecture.md) for the conceptual integration design.
+The [requirements](requirements.md) are at **approved v0.3 baseline** following D03 owner approval on 2026-12-16. The revised scope includes future interoperability and diagnostics, not claims of completed implementation. See [architecture.md](architecture.md) for the conceptual integration design.
 
 ## Initial development hardware
 
@@ -48,13 +48,13 @@ The [requirements](requirements.md) contain proposed **v0.3 additions** for inte
 
 **Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the committed firmware is explicitly labeled reconstructed.
 
-**Next:** Continue TST-002 LoRa bring-up using verified electrical connections and appropriate existing libraries. Deep register-level UART/SPI/I²C work belongs in the separate [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and must not block FIELDLINK milestones. Bidirectional LoRa is **not yet demonstrated**. Keep the graphical UI deferred and proposed v0.3 requirements pending review.
+**Next:** Continue TST-002 LoRa bring-up using verified electrical connections and appropriate existing libraries. Deep register-level UART/SPI/I²C work belongs in the separate [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and must not block FIELDLINK milestones. Bidirectional LoRa is **not yet demonstrated**. Keep the graphical UI deferred; D03's approved v0.3 scope does not imply its features are implemented.
 
 **Hardware development strategy:** Assemble an attractive and serviceable module-based prototype as interfaces are verified, with soldered headers/connectors, accessible test points, good strain relief and a practical enclosure. Begin KiCad schematic capture early based on measured/verified wiring; delay a custom PCB until hardware requirements stabilize. The platform's unique integration, diagnostic and protocol behavior can mature primarily in software, but future electrical and interface constraints still require deliberate design decisions. See the [TST-001 design reflection](systems/communications/tests/TST-001_uart/README.md).
 
 ## Architecture and requirements review (D03)
 
-The logical architecture and proposed v0.3 requirements exist but await owner review. Successful wired UART testing does not approve new system requirements or verify the wireless end-to-end architecture.
+**Approved 2026-12-16:** The owner accepted D03's logical architecture and requirements v0.3 as the current design/scope baseline. Detailed electrical interfaces and protocol schemas remain open engineering decisions, and successful wired UART testing does **not** verify the wireless end-to-end architecture.
 
 ## Roadmap
 
