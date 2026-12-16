@@ -45,16 +45,16 @@ Creating the initial project overview and requirements draft is permitted before
 The workspace has two complementary but **independent** projects:
 
 - **[FIELDLINK](projects/FIELDLINK/):** Deliver a functioning, tested, modular communications and diagnostics platform at a motivating pace. Using validated development boards, manufacturer modules, reliable libraries, and existing protocols is an intentional engineering choice rather than a shortcut to conceal.
-- **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/):** Learn how peripherals and protocols actually operate through dedicated experiments involving electrical signals, data framing, memory-mapped registers, SRAM buffers, interrupts, bare-metal/low-level C/C++, and teach-back datapath diagrams. Proposed requirements remain pending owner review.
+- **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/):** Study how peripherals and protocols operate through theory modules: electrical signals, framing, memory-mapped registers, SRAM, interrupts, low-level C/C++ code reading, worked problems, and teach-back datapath diagrams. **FIELDLINK provides the physical labs and practical verification.** Proposed requirements remain pending owner review.
 
-Physical equipment **may be shared**, but code, test IDs, results, claims, and review status belong to the project where the work occurred. Label which firmware image and wiring configuration were installed before running a shared-device experiment. A passing FIELDLINK functional test is not proof of a separately written register-level driver. If an Embedded Protocol Lab implementation is later considered for FIELDLINK, evaluate it as a change with regression tests rather than silently replacing known-good firmware.
+EPL modules are assessed by conceptual explanation, calculations, diagrams and C/C++ reasoning; they do not require a standalone hardware experiment, firmware or measurement report. FIELDLINK owns hardware builds, source code, tests and physical evidence. A passing FIELDLINK test may be linked as a practical example but does not automatically complete a theory module. If a new low-level driver is developed for FIELDLINK, treat it as a tested design change against the existing baseline.
 
 ### Parallel build and learning strategy
 
 - Prioritize FIELDLINK feature milestones and meaningful testing during concentrated build periods; pursue detailed protocol study without blocking those milestones.
 - Distinguish **system behavior** from **underlying implementation understanding**. Both matter, but they need separate evidence and neither automatically verifies the other.
 - A library-based implementation can be retained as a reference for later polling, interrupt-driven or register-level versions. Archive both revisions and compare against the same acceptance criteria.
-- For learning experiments, document a signal/wiring diagram, peripheral/register path, SRAM and application buffer flow, key C/C++ lines, an original test, and a brief explanation someone else could follow. Identify exact hardware addresses versus hypothetical linker-assigned variable addresses.
+- For EPL theory modules, explain signal and transaction timing, peripheral/register paths, SRAM and application buffers, and relevant C/C++ code, with a worked example and teach-back. **No EPL hardware test is required.** Identify exact hardware addresses versus illustrative, linker-dependent variable locations.
 - Do not turn each foundational explanation into a project prerequisite. Revisit an abstraction deeply where curiosity, debugging, safety, or a technical design decision justifies it.
 
 ### Hardware prototyping and design progression
