@@ -4,7 +4,7 @@
 **Test ID:** TST-001  
 **Test execution:** 2026-12-15 (operator reported)  
 **Test article:** Arduino Nano (exact MCU/bootloader variant not confirmed)  
-**Status:** **Functional and automated tests PASS; partial-command isolation not separately evidenced**  
+**Status:** **CLOSED — wired functional and automated checks PASS (100/100); partial-command isolation not independently evidenced on this setup**  
 **Scope:** Wired USB serial only; no LoRa/radio link tested
 
 ## Objective
@@ -69,12 +69,14 @@ This supports the reported post-reconnect valid/invalid/valid sequence; original
 
 1. No formal independent timing instrumentation or logic-analyzer capture.
 2. The original operator-supplied firmware file is now archived as [`tst001_uart.ino`](tst001_uart.ino), matching the uploaded `test_UART_100.ino` byte-for-byte. The compiled binary, bootloader choice and IDE build settings are not archived, so bit-for-bit binary reproducibility is not established.
-3. Partial-message behavior has not been separately demonstrated by a captured procedure or transcript.
+3. Partial-message behavior was not separately demonstrated on the TST-001 wired setup. The later TST-002 LoRa test demonstrated the same parser behavior using separate hardware; these results must not be conflated.
 4. 8N1 is an expected software configuration; electrical waveform characteristics were not independently measured.
 5. This test confirms USB serial parsing on a Nano, **not** the future ground-station USB-UART adapter or LoRa hardware.
 
-## Outcome / follow-up
+## Final disposition — CLOSED (no rerun planned)
 
-**TST-001 is functionally successful, with 100/100 automated exchanges and manual recovery evidence.** Keep the partial-message criterion open until a deliberate no-newline / fragmented-command test is recorded. For an archival-quality repeat, record exact board/processor settings and capture the reset-recovery transcript; the source sketch has now been archived.
+TST-001 is accepted as the historical wired UART baseline. It produced 100/100 successful automated PING/PONG exchanges and manually observed invalid/oversized-command handling and reset/reconnect recovery. The exact operator-supplied firmware source, executed Python test file, and 100-trial CSV are archived.
 
-The next experiment should be separately planned as TST-002: bidirectional LoRa with suitable power, logic-level, antenna and RF configuration checks. Do not assume wired UART results validate radio performance.
+**Known historical limitations:** no separately recorded partial-without-newline test on TST-001's USB hardware, no byte-exact UART framing capture, and incomplete board/processor build metadata and reset screenshot archival. These limitations are documented **without reopening or rerunning TST-001**.
+
+**Related later evidence:** On 2026-12-16, TST-002 over LoRa was manually tested: `PING` with no newline → silence; next `PING\\n` → `ERR`; next `PING\\n` → `PONG`. See the [TST-002 report](../TST-002_lora/test_report.md). This supports the shared parser's design but is not retroactively counted as a wired TST-001 test. Future validation belongs to TST-002 or new test IDs.
