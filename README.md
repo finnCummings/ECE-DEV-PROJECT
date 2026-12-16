@@ -28,7 +28,7 @@ The engineering cycle here is **define → design → build → test → analyze
 
 | Project | Objective | Status |
 | --- | --- | --- |
-| **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | D03 approved; requirements v0.3 baselined; wired UART TST-001 and LoRa TST-002 each logged 100/100 successful PING/PONG exchanges; range and telemetry verification pending |
+| **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | D03 approved; requirements v0.3 baselined; TST-001 wired UART CLOSED (100/100) and TST-002 bidirectional LoRa PING/PONG PASS (100/100, manual partial-command/recovery PASS); telemetry and range verification pending |
 | **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/)** | Study UART, SPI, I²C, GPIO/interrupts, timers, ADC, registers, datapaths, and embedded C through theory modules while FIELDLINK provides the practical implementation and verification. | Theory requirements v0.2 approved; modules underway only when individually completed |
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
@@ -43,9 +43,9 @@ A graphical ground-station UI is **deferred** until the communications and diagn
 
 ## Current Focus
 
-1. **TST-001 (executed 2026-12-15):** Wired Arduino Nano UART PING/PONG, manual validation and 100/100 automated exchanges documented in the [test report](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md). Separate partial-without-newline evidence and board/firmware build configuration remain open; original firmware source is archived.
+1. **TST-001 (executed 2026-12-15; CLOSED):** Wired Nano UART PING/PONG [100/100 automated passes](projects/FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md), manual error handling and recovery; actual executed Arduino/Python sources and raw CSV archived. Incomplete original build metadata, byte-exact framing and a wired partial-command check remain *historical evidence limitations*, not active tasks. **No TST-001 rerun planned.**
 2. **D03 (approved 2026-12-16):** FIELDLINK architecture and requirements v0.3 reviewed and accepted as the current scope baseline; implementation details and verification remain separate.
-3. **TST-002 (executed 2026-12-16):** [Bidirectional LoRa PING/PONG test](projects/FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md) — 100/100 recorded ground-to-remote-to-ground exchanges, mean round-trip 482.49 ms, plus manual startup, invalid-command and restart checks. Exact RF parameters, source revisions and range remain open.
+3. **TST-002 (executed 2026-12-16):** [Bidirectional LoRa PING/PONG](projects/FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md) — 100/100 recorded round trips (mean 482.49 ms); manual wireless startup, invalid-command handling, reset/reconnect and partial-command/recovery sequence PASS. Original firmware and Python scripts archived; detailed RF configuration and range remain uncharacterized.
 4. Defer packet integrity, timeouts, normalized records, additional adapters and UI until corresponding foundations and requirements are ready.
 
 FIELDLINK prioritizes a working, modular, attractive hardware prototype during the current development phase; low-level protocol learning proceeds independently in [Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/). Physical design can begin with tested modules and schematics before custom PCB requirements are finalized.
