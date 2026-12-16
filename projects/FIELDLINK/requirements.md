@@ -38,7 +38,7 @@ IDs follow the [Engineering Guide](../../ENGINEERING_GUIDE.md). Each row represe
 
 | ID | Requirement | Planned verification |
 | --- | --- | --- |
-| SYS-001 | The FIELDLINK system shall support bidirectional command and telemetry exchange between the ground station and a remote node over a LoRa link. | End-to-end integration test (TST-002 planned) |
+| SYS-001 | The FIELDLINK system shall support bidirectional command and telemetry exchange between the ground station and a remote node over a LoRa link. | TST-002 confirms bidirectional command/response; application telemetry remains to be verified |
 | SYS-002 | FIELDLINK shall expose a documented, reusable interface by which different remote project applications can exchange commands and telemetry without modifying the core communications protocol. | Integration demonstration with two application configurations (test TBD) |
 | GND-001 | The ground-station UI shall allow an operator to select and connect to a supported serial communications endpoint. | UI functional test (TBD) |
 | GND-002 | The ground-station UI shall send defined operator commands and display their responses or error states. | Command/response UI test (TBD) |
@@ -103,7 +103,7 @@ The FIELDLINK ground-station UI is **not a separate project**. Its UI is a defer
 | --- | --- | --- | --- |
 | COM-001 | TST-001 — UART command reception | **Passed for complete command processing (100/100); partial-input isolation not separately evidenced** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [CSV](systems/communications/tests/TST-001_uart/tst001_results.csv) |
 | COM-002 | TST-001 — UART response transmission | **Passed for tested responses** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [Python harness](systems/communications/tests/TST-001_uart/test_UART_100.py) |
-| SYS-001 | TST-002 — LoRa end-to-end exchange (planned) | Not tested | — |
+| SYS-001 | TST-002 — LoRa end-to-end exchange | **Partially verified:** 100/100 wireless PING/PONG responses; telemetry and broader environmental conditions not tested | [Report](systems/communications/tests/TST-002_lora/test_report.md) · [CSV](systems/communications/tests/TST-002_lora/tst002_results.csv) |
 | GND-001–GND-004 | UI tests (IDs TBD) | Not tested | — |
 | RMT-001–RMT-002 | Remote-node integration tests (IDs TBD) | Not tested | — |
 | SYS-002, COM-003, COM-004 | Tests TBD | Not tested | — |
@@ -116,7 +116,7 @@ The test ID `TST-001` is distinct from requirements such as `COM-001`.
 1. **D03 approved 2026-12-16:** Review and accept requirements v0.3 and the logical architecture baseline.
 2. Define detailed electrical interfaces, wire formats, protocol boundaries, and module contracts as future design work within that baseline.
 3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; remaining archival gaps are described in TST-001.
-4. Review lessons learned and select the embedded-C approach; then integrate the LoRa radios and remote transceiver for bidirectional communication (not yet performed).
+4. **Executed 2026-12-16:** Integrated two LoRa radios with ground-side CP2102 and remote Arduino Nano; 100/100 bidirectional command/response exchanges recorded. Complete radio configuration and application telemetry remain future work.
 5. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
 6. Add an established-protocol adapter (Modbus first, MAVLink later) when justified, verifying raw and normalized data.
 7. Verify failure handling, test reporting, and reuse with independent projects.
@@ -148,4 +148,4 @@ Remaining items are a planned sequence, not a record of completed implementation
 | 2026-11-19 | 0.3 draft | Shift long-term objective to integration, normalized diagnostics, and test evidence | Preserve foundational UART/LoRa learning while leveraging existing standards |
 | 2026-12-16 | 0.3 approved (D03) | Owner approved D03 architecture and revised FIELDLINK scope | Establish current reviewed requirements baseline; detailed interfaces and tests remain pending |
 
-**Review record:** The owner explicitly approved **D03** on 2026-12-16. This marks v0.3 requirements and the D03 conceptual architecture as the active FIELDLINK scope/design baseline (superseding v0.2); it does **not** approve undocumented low-level designs or demonstrate that untested requirements are met. TST-001 UART was executed separately on 2026-12-15; its specific evidence is linked above. Wireless, adapter, normalization, and diagnostic capabilities remain unverified.
+**Review record:** The owner explicitly approved **D03** on 2026-12-16. This marks v0.3 requirements and the D03 conceptual architecture as the active FIELDLINK scope/design baseline (superseding v0.2); it does **not** approve undocumented low-level designs or demonstrate that untested requirements are met. TST-001 UART was executed separately on 2026-12-15; its specific evidence is linked above. Wireless **PING/PONG** operation has since been demonstrated by TST-002 (see traceability); telemetry, range, adapter, normalization, and diagnostic capabilities remain unverified.
