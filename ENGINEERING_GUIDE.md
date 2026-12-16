@@ -40,6 +40,35 @@ Keep names of source code and actively edited CAD files stable; use Git history 
 
 Creating the initial project overview and requirements draft is permitted before review; do not treat a draft as an approved technical baseline. Keep this gate lightweight—one clear review, not excessive administration.
 
+## Independent projects, shared hardware, and deliberate learning
+
+The workspace has two complementary but **independent** projects:
+
+- **[FIELDLINK](projects/FIELDLINK/):** Deliver a functioning, tested, modular communications and diagnostics platform at a motivating pace. Using validated development boards, manufacturer modules, reliable libraries, and existing protocols is an intentional engineering choice rather than a shortcut to conceal.
+- **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/):** Learn how peripherals and protocols actually operate through dedicated experiments involving electrical signals, data framing, memory-mapped registers, SRAM buffers, interrupts, bare-metal/low-level C/C++, and teach-back datapath diagrams. Proposed requirements remain pending owner review.
+
+Physical equipment **may be shared**, but code, test IDs, results, claims, and review status belong to the project where the work occurred. Label which firmware image and wiring configuration were installed before running a shared-device experiment. A passing FIELDLINK functional test is not proof of a separately written register-level driver. If an Embedded Protocol Lab implementation is later considered for FIELDLINK, evaluate it as a change with regression tests rather than silently replacing known-good firmware.
+
+### Parallel build and learning strategy
+
+- Prioritize FIELDLINK feature milestones and meaningful testing during concentrated build periods; pursue detailed protocol study without blocking those milestones.
+- Distinguish **system behavior** from **underlying implementation understanding**. Both matter, but they need separate evidence and neither automatically verifies the other.
+- A library-based implementation can be retained as a reference for later polling, interrupt-driven or register-level versions. Archive both revisions and compare against the same acceptance criteria.
+- For learning experiments, document a signal/wiring diagram, peripheral/register path, SRAM and application buffer flow, key C/C++ lines, an original test, and a brief explanation someone else could follow. Identify exact hardware addresses versus hypothetical linker-assigned variable addresses.
+- Do not turn each foundational explanation into a project prerequisite. Revisit an abstraction deeply where curiosity, debugging, safety, or a technical design decision justifies it.
+
+### Hardware prototyping and design progression
+
+FIELDLINK may begin with **commercial modules and development boards** while its differentiating capabilities evolve in software. A presentable physical prototype is a legitimate milestone: mechanical mounting, clear wiring, soldered connectors/perfboard, accessible programming, an enclosure, status indication and serviceability. Capture verified circuits in **KiCad early**; schematic capture and soldering practice do not need to wait for complete application firmware.
+
+Prefer connectorized, replaceable modules to preserve iteration flexibility. Freeze only the interfaces necessary for safe, repeatable integration. A custom PCB is a **later informed revision**, not a prerequisite for the first physical prototype. Do not assume hardware is infinitely flexible: power/current, signal voltage, MCU pin count, memory, RF antenna requirements, thermal behavior, and PCB footprints must be checked before committing to an assembly.
+
+**Electrical and RF safety are never deferred for pace.** Confirm power budgets, logic-level compatibility, antennas, common grounds, operating modes and relevant device documentation before energizing connected modules. Keep experiments traceable from breadboard to perfboard, schematic and PCB.
+
+### Reflection as engineering evidence
+
+At meaningful milestones, preserve a short, candid decision history: original approach, what worked, what was unclear, what changed, why the new approach is better for the current constraints, and the tradeoffs that remain. Link to original source, raw results and open limitations. A test's README should explain **why** the work evolved; the test report should record **what was actually verified**. Do not convert planned improvements into completed achievements.
+
 ## Requirements identification and traceability
 
 Assign each formal requirement a **stable, unique ID** so designs, tests, and evidence can refer to it without ambiguity. Use the format `PREFIX-NNN`, where the prefix identifies the requirement level or subsystem and the three-digit number is a sequential identifier within that category. These prefixes are **FIELDLINK project conventions**, not universal industry standards.
