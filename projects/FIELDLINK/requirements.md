@@ -101,22 +101,22 @@ The FIELDLINK ground-station UI is **not a separate project**. Its UI is a defer
 
 | Requirement | Test | Status | Evidence |
 | --- | --- | --- | --- |
-| COM-001 | TST-001 — UART command reception | **Passed for complete command processing (100/100); partial-input isolation not separately evidenced** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [CSV](systems/communications/tests/TST-001_uart/tst001_results.csv) |
-| COM-002 | TST-001 — UART response transmission | **Passed for tested responses** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [Python harness](systems/communications/tests/TST-001_uart/test_UART_100.py) |
-| SYS-001 | TST-002 — LoRa end-to-end exchange | **Partially verified:** 100/100 wireless PING/PONG responses; telemetry and broader environmental conditions not tested | [Report](systems/communications/tests/TST-002_lora/test_report.md) · [CSV](systems/communications/tests/TST-002_lora/tst002_results.csv) |
+| COM-001 | TST-001 — UART command reception | **CLOSED — 100/100 wired complete command processing; partial-input isolation not evidenced on TST-001 hardware** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [CSV](systems/communications/tests/TST-001_uart/tst001_results.csv) |
+| COM-002 | TST-001 — UART response transmission | **CLOSED — passed for tested wired responses** | [Report](systems/communications/tests/TST-001_uart/test_report.md) · [Python harness](systems/communications/tests/TST-001_uart/test_UART_100.py) |
+| SYS-001 | TST-002 — LoRa end-to-end exchange | **Partially verified:** 100/100 wireless PING/PONG plus manual partial-command/recovery PASS; application telemetry and RF conditions not tested | [Report](systems/communications/tests/TST-002_lora/test_report.md) · [CSV](systems/communications/tests/TST-002_lora/tst002_results.csv) |
 | GND-001–GND-004 | UI tests (IDs TBD) | Not tested | — |
 | RMT-001–RMT-002 | Remote-node integration tests (IDs TBD) | Not tested | — |
 | SYS-002, COM-003, COM-004 | Tests TBD | Not tested | — |
 | SYS-003, SYS-004, DIA-001, DIA-002, ADP-001 | Adapter/diagnostics verification TBD; approved v0.3 scope | Not tested | — |
 
-The test ID `TST-001` is distinct from requirements such as `COM-001`.
+The test ID `TST-001` is distinct from requirements such as `COM-001`. **TST-001 is closed and will not be reopened.** Its untested wired-only partial-message criterion remains a documented limitation. The equivalent three-step parser sequence was later manually verified using TST-002 LoRa hardware and counts only as TST-002 evidence. [Details](systems/communications/tests/TST-002_lora/test_report.md).
 
 ## 8. Planned Development Sequence
 
 1. **D03 approved 2026-12-16:** Review and accept requirements v0.3 and the logical architecture baseline.
 2. Define detailed electrical interfaces, wire formats, protocol boundaries, and module contracts as future design work within that baseline.
-3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; remaining archival gaps are described in TST-001.
-4. **Executed 2026-12-16:** Integrated two LoRa radios with ground-side CP2102 and remote Arduino Nano; 100/100 bidirectional command/response exchanges recorded. Complete radio configuration and application telemetry remain future work.
+3. **Executed 2026-12-15:** Basic wired UART PING/PONG on Arduino Nano with 100/100 automated exchanges and manual recovery observations; any missing build metadata and untested wired-only criteria are retained as historical limitations, not active tasks.
+4. **Executed 2026-12-16:** Integrated two LoRa radios with ground-side CP2102 and remote Arduino Nano; 100/100 bidirectional command/response exchanges recorded. Manual no-newline/invalid-concatenation/next-command recovery also passed. Complete radio configuration and application telemetry remain future work.
 5. Normalize telemetry from at least two supported data sources and develop testable diagnostic rules.
 6. Add an established-protocol adapter (Modbus first, MAVLink later) when justified, verifying raw and normalized data.
 7. Verify failure handling, test reporting, and reuse with independent projects.
