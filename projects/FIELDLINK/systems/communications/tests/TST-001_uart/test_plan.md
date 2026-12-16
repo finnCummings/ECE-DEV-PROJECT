@@ -14,7 +14,7 @@ Demonstrate that an Arduino Nano remote node can accept newline-delimited comman
 - Arduino Nano USB connection to Windows host, `COM3`, 9600 baud.
 - Arduino IDE Serial Monitor for manual checks, set to Newline.
 - Python + pySerial for automated checks; close Serial Monitor while the script owns COM3.
-- Firmware record: [`tst001_uart.ino`](tst001_uart.ino) (reconstructed from described tested program; exact flashed bytes not preserved).
+- Firmware record: [`tst001_uart.ino`](tst001_uart.ino) (exact original operator-uploaded firmware source (original filename `test_UART_100.ino`); compiled binary and board settings not preserved).
 - Test script: [`test_UART_100.py`](test_UART_100.py).
 - Raw 100-case data: [`tst001_results.csv`](tst001_results.csv).
 - Final results, limits and follow-up: [`test_report.md`](test_report.md).
@@ -36,8 +36,8 @@ Demonstrate that an Arduino Nano remote node can accept newline-delimited comman
 
 ## Important interpretation
 
-Automated timing is round-trip at the Windows host, not independent MCU execution time. The Python test uses `readline().decode(...).strip()`, so it does not independently verify byte-exact response framing. The exact flashed firmware revision and Nano processor variant were not archived. All observations and limitations are documented in the linked report.
+Automated timing is round-trip at the Windows host, not independent MCU execution time. The Python test uses `readline().decode(...).strip()`, so it does not independently verify byte-exact response framing. The original operator-uploaded firmware source is now archived; compiled binary, board/processor selection and bootloader settings remain unarchived. All observations and limitations are documented in the linked report.
 
 ## Next action
 
-Record a separate partial-command test without newline and archive the final flashed sketch and board settings if closing every acceptance criterion formally. Then proceed to a separately controlled LoRa TST-002; do not combine these test claims.
+Record a separate partial-command test without newline and record board settings and build details if closing every acceptance criterion formally. Then proceed to a separately controlled LoRa TST-002; do not combine these test claims.
