@@ -1,7 +1,8 @@
 # FIELDLINK — System Architecture (D03)
 
-**Status:** Draft — pending review of [proposed requirements v0.3](requirements.md)  
-**Date:** 2026-11-19  
+**Status:** D03 approved — conceptual architecture baseline aligned with [approved requirements v0.3](requirements.md)  
+**Original draft date:** 2026-11-19  
+**Owner approval:** 2026-12-16 (D03)  
 **Current capability:** Arduino Nano wired UART command-response tested (100/100); no LoRa, normalization, diagnostics or UI integration verified
 
 ## Mission and design rationale
@@ -77,7 +78,7 @@ A device whose entire power supply disappears cannot necessarily send a fault re
 
 A **native transport packet** is distinct from a **normalized diagnostic record**. Do not force Modbus or MAVLink through an additional nested serialization layer without evaluating overhead and compatibility.
 
-Proposed internal record fields: `source_device_id`, `protocol`, `schema_version`, `metric_id`, `value_type`, `value`, `unit_or_scale`, `source_timestamp` (if available), `receive_timestamp`, `quality`, `raw_evidence_ref`. These are conceptual, **not approved wire bytes**.
+Proposed internal record fields: `source_device_id`, `protocol`, `schema_version`, `metric_id`, `value_type`, `value`, `unit_or_scale`, `source_timestamp` (if available), `receive_timestamp`, `quality`, `raw_evidence_ref`. These are conceptual fields within the approved D03 architecture; **no wire-format bytes or serialization schema have been approved**.
 
 Use bounded payloads, explicit schema versioning, defined endianness/scaling, CRC/checksum where appropriate, and distinguish measurement age from transmission age.
 
@@ -92,7 +93,8 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 | Later | Second adapter on same diagnostic core | Modularity/regression verification |
 | Later | Modbus integration | Industrial registers and protocol interoperability |
 | Later | MAVLink integration | Structured message decoding and aerospace-oriented integration |
-| Deferred | Graphical UI and custom hardware | User experience, PCB implementation once justified |
+| Parallel hardware prototype | Mount verified modules, solder connectors and capture KiCad schematic | Implementation planned; electrical verification before assembly |
+| Deferred | Graphical UI and custom PCB | User experience, custom board after hardware constraints become clear |
 
 Work should progress through **define → design → build → test → analyze → improve**. Firmware and interface decisions should be supported by datasheets, commits, diagrams, test plans, raw evidence, and concise portfolio case studies. No placeholder or planned test counts as verification.
 
@@ -108,7 +110,7 @@ Work should progress through **define → design → build → test → analyze 
 
 ## Document links
 
-- [Requirements v0.3 proposed](requirements.md)
+- [Requirements v0.3 approved](requirements.md)
 - [TST-001 UART test plan](systems/communications/tests/TST-001_uart/test_plan.md) and [completed report](systems/communications/tests/TST-001_uart/test_report.md)
 - Ground-station graphical UI — deferred; subsystem documentation will be added when implementation begins
 - [Repository engineering guide](../../ENGINEERING_GUIDE.md)
