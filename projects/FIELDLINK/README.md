@@ -46,7 +46,7 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 **TST-001 executed (2026-12-15):** The Nano correctly responded to 100 of 100 automated `PING` exchanges. Manual checks demonstrated normal `PONG` responses, `ERR` for invalid/oversized commands, recovery after malformed input and reset/reconnect. Read the [formal report](systems/communications/tests/TST-001_uart/test_report.md), [raw data](systems/communications/tests/TST-001_uart/tst001_results.csv), [test script](systems/communications/tests/TST-001_uart/test_UART_100.py) and [UART firmware reconstruction](systems/communications/tests/TST-001_uart/tst001_uart.ino).
 
-**Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the committed firmware is explicitly labeled reconstructed.
+**Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the exact original firmware source is now archived; the compiled binary and board settings remain unarchived.
 
 **TST-002 executed (2026-12-16):** [LoRa test report](systems/communications/tests/TST-002_lora/test_report.md) and [raw results](systems/communications/tests/TST-002_lora/tst002_results.csv) document 100/100 bidirectional exchanges, with a 482.49 ms mean host-observed round trip. Invalid-command rejection, wireless startup message and restart/reconnect were operator-confirmed. RF configuration, exact flashed source, standalone telemetry requirements and range remain unverified.
 
