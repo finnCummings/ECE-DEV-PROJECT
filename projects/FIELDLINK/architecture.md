@@ -3,7 +3,7 @@
 **Status:** D03 approved — conceptual architecture baseline aligned with [approved requirements v0.3](requirements.md)  
 **Original draft date:** 2026-11-19  
 **Owner approval:** 2026-12-16 (D03)  
-**Current capability:** Arduino Nano wired UART command-response tested (100/100); no LoRa, normalization, diagnostics or UI integration verified
+**Current capability:** Arduino Nano wired UART command-response tested (100/100); TST-002 LoRa PING/PONG demonstrated (100/100); telemetry, normalization, diagnostics and UI integration not verified
 
 ## Mission and design rationale
 
@@ -20,7 +20,7 @@ This does **not** aim to outperform or replace existing standards by default. Us
                  |
     Ground FIELDLINK transceiver
                  |
-           LoRa link (planned)
+           LoRa link (PING/PONG bench-tested in TST-002)
                  |
     Remote FIELDLINK transceiver / gateway
                  |
@@ -69,7 +69,7 @@ A device whose entire power supply disappears cannot necessarily send a fault re
 ## Native protocol integration
 
 - **Implemented educational serial parser:** Arduino C/C++ PING/PONG, newline-delimited, 15-byte input limit with discard-until-newline handling; [TST-001 report](systems/communications/tests/TST-001_uart/test_report.md). Python was used for automated verification only; no GUI is required.
-- **LoRa:** bidirectional transport proof using suitable radios, with verified electrical and RF settings.
+- **LoRa:** two EBYTE E32-900T20D modules with a CP2102 ground serial interface and Nano remote SoftwareSerial interface completed 100/100 PING/PONG exchanges in [TST-002](systems/communications/tests/TST-002_lora/test_report.md). Exact RF channel, transmission power and range not yet characterized.
 - **Modbus (future):** adapter uses a documented device register map and function responses; raw registers have no universal meaning without the map. RTU and TCP transports differ.
 - **MAVLink (future):** adapter uses an existing compatible message-definition decoder to map selected known messages; preserve system/component/message identity and timestamps where available.
 - **Unknown formats:** no speculative conversion; record unsupported protocol/schema and retain safe raw evidence as appropriate.
@@ -87,7 +87,7 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 | Stage | Target | Learning/evidence |
 | --- | --- | --- |
 | TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Exact flashed sketch and standalone partial-message test remain open. |
-| TST-002 (planned) | Bidirectional LoRa PING/PONG | RF setup, transport isolation, end-to-end verification |
+| TST-002 (executed 2026-12-16) | Bidirectional LoRa PING/PONG | [100/100 recorded exchanges](systems/communications/tests/TST-002_lora/test_report.md); telemetry, RF configuration archival and range tests outstanding |
 | Later | Integrity, sequence numbers, timeouts, retries | Fault injection, diagnostic counts, limits and recovery |
 | Later | Sensor telemetry into normalized records | Typed values, units/scaling, logs and traceability |
 | Later | Second adapter on same diagnostic core | Modularity/regression verification |
@@ -112,5 +112,6 @@ Work should progress through **define → design → build → test → analyze 
 
 - [Requirements v0.3 approved](requirements.md)
 - [TST-001 UART test plan](systems/communications/tests/TST-001_uart/test_plan.md) and [completed report](systems/communications/tests/TST-001_uart/test_report.md)
+- [TST-002 LoRa test plan](systems/communications/tests/TST-002_lora/test_plan.md), [report](systems/communications/tests/TST-002_lora/test_report.md), and [raw CSV](systems/communications/tests/TST-002_lora/tst002_results.csv)
 - Ground-station graphical UI — deferred; subsystem documentation will be added when implementation begins
 - [Repository engineering guide](../../ENGINEERING_GUIDE.md)
