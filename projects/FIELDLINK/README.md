@@ -1,6 +1,6 @@
 # FIELDLINK — Modular Communications and Diagnostics Platform
 
-**Status:** D03 approved — architecture and requirements v0.3 baselined; TST-001 tested; LoRa and adapter/diagnostics stages planned  
+**Status:** D03 approved — architecture and requirements v0.3 baselined; TST-001 and TST-002 PING/PONG bench tests passed (100/100 each); adapter/diagnostics stages planned  
 **Project type:** Reusable embedded communications, interoperability, diagnostics, and test platform
 
 ## Mission
@@ -40,7 +40,7 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 **Actual TST-001 hardware:** Arduino Nano connected to a Windows laptop via USB serial (COM3, 9600 baud). The Python pySerial script was used **only as a repeatable test harness**, not as a graphical operator interface. The precise Nano processor/bootloader configuration and exact flashed firmware bytes were not captured.
 
-**Planned TST-002 equipment:** two EBYTE E32-900T20D UART LoRa modules, a ground-side CP2102-class USB-to-UART interface and the remote Arduino Nano, subject to verification. Other Arduino boards, including Uno R4 WiFi, were earlier candidates, not the TST-001 test article. Validate module supply, voltage/logic compatibility, pin assignments, antennas, frequency and operating configuration before wiring.
+**Actual TST-002 reported hardware:** two EBYTE E32-900T20D LoRa modules with antennas, ground-side CP2102 USB-to-UART cable enumerated as COM4, Arduino Nano remote node with SoftwareSerial D2/D3, breadboard with regulated 5 V and an operator-built 5 V-to-3.3 V divider on Nano TX. A wireless bench PING/PONG path was demonstrated; exact RF configuration, module power-current limits, separation and original firmware revision still need recording. Other Arduino boards, including Uno R4 WiFi, were earlier candidates.
 
 ## Current development priority
 
@@ -48,20 +48,22 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 **Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the committed firmware is explicitly labeled reconstructed.
 
-**Next:** Continue TST-002 LoRa bring-up using verified electrical connections and appropriate existing libraries. Deep register-level UART/SPI/I²C work belongs in the separate [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and must not block FIELDLINK milestones. Bidirectional LoRa is **not yet demonstrated**. Keep the graphical UI deferred; D03's approved v0.3 scope does not imply its features are implemented.
+**TST-002 executed (2026-12-16):** [LoRa test report](systems/communications/tests/TST-002_lora/test_report.md) and [raw results](systems/communications/tests/TST-002_lora/tst002_results.csv) document 100/100 bidirectional exchanges, with a 482.49 ms mean host-observed round trip. Invalid-command rejection, wireless startup message and restart/reconnect were operator-confirmed. RF configuration, exact flashed source, standalone telemetry requirements and range remain unverified.
+
+**Next:** Record radio settings and exact test configurations; plan packet-framing and reliability improvements without claiming untested performance. Deep register-level UART/SPI/I²C work belongs in [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and need not block FIELDLINK. Keep the GUI deferred; D03 approval is a scope baseline, not a blanket verification claim.
 
 **Hardware development strategy:** Assemble an attractive and serviceable module-based prototype as interfaces are verified, with soldered headers/connectors, accessible test points, good strain relief and a practical enclosure. Begin KiCad schematic capture early based on measured/verified wiring; delay a custom PCB until hardware requirements stabilize. The platform's unique integration, diagnostic and protocol behavior can mature primarily in software, but future electrical and interface constraints still require deliberate design decisions. See the [TST-001 design reflection](systems/communications/tests/TST-001_uart/README.md).
 
 ## Architecture and requirements review (D03)
 
-**Approved 2026-12-16:** The owner accepted D03's logical architecture and requirements v0.3 as the current design/scope baseline. Detailed electrical interfaces and protocol schemas remain open engineering decisions, and successful wired UART testing does **not** verify the wireless end-to-end architecture.
+**Approved 2026-12-16:** The owner accepted D03's logical architecture and requirements v0.3 as the current design/scope baseline. Detailed electrical interfaces and protocol schemas remain open engineering decisions, and successful wired UART testing alone does **not** verify the wireless end-to-end architecture. TST-002 now verifies a basic bidirectional RF PING/PONG loop, but application telemetry and broader end-to-end requirements still require testing.
 
 ## Roadmap
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Wired UART PING/PONG; test plan, firmware and evidence | Executed; 100/100 logged passes; two evidence/archival details outstanding |
-| 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_plan.md) over ground/remote transceivers | Draft test plan opened; hardware verification pending |
+| 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_report.md) over ground/remote transceivers | **100/100 bench exchanges PASS**; RF settings and reproducibility details outstanding |
 | 3 | Message integrity, ACKs, timeouts, reliability diagnostics and fault injection | Planned |
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
 | 5 | Second project-specific adapter and common diagnostic engine | Planned |
