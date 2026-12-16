@@ -1,54 +1,39 @@
-# GPIO_INTERRUPTS MOD_002 — Polling, Debounce and State Machines
+# GPIO_INTERRUPTS MOD_002 — Polling, Switch Bounce and State Machines
 
-**Status:** Draft teaching plan — not started  
-**Project:** Embedded Protocol Lab  
-**Prerequisite:** Previous module(s) in this track, or equivalent knowledge; verify hardware before wiring.  
-**Academic structure:** [Module template](../../module_template.md)
+**Status:** Draft theory module — not completed  
+**Project:** [Embedded Protocol Lab](../../)  
+**Format:** Undergraduate-level theory only; **FIELDLINK is the practical lab**.  
+**Reference:** [Theory module template](../../module_template.md)
 
-## 1. Learning objectives
-Explain sampling, bouncing, event detection, edge versus level and state transitions.
+## Learning objectives
+Explain switch bounce, sampling and edge detection, debouncing logic, and finite-state transitions.
 
-## 2. Lecture and pre-lab
-- Review the signal/transaction behavior, timing and required electronics.
-- Identify the relevant C operators, program memory, peripheral registers, hardware flags and datasheet sections before writing code.
-- Calculate expected electrical levels, bytes and timing; document assumptions and predictions.
+## 1. Core technical theory
+Explain the fundamental electrical/hardware mechanism, associated timing or state transitions, MCU peripheral registers, and software-facing behavior. Reference an appropriate manufacturer datasheet for hardware-specific registers, addresses and limits.
 
-## 3. Hardware and safety
-Button circuit from MOD_001.
+## 2. Guided worked example
+Solve one representative bit-level, timing, register-state or memory-movement example step by step. Show the arithmetic or byte sequence and state the assumptions.
 
-Record exact device versions, manufacturer reference documentation, supplies, voltage/logic limits, pin mapping and test equipment settings. No unverified electrical connections.
+## 3. Timing or datapath diagram
+Draw the relevant signal and data path through pin/interface → peripheral logic and registers → CPU/interrupt path → SRAM and application variable where relevant. Distinguish fixed register addresses from compiler-dependent memory positions.
 
-## 4. Datapath and design exercise
-Implement software debounce and an edge-counting state machine.
+## 4. Code-reading exercise
+Interpret a short C/C++ or pseudocode example and predict status flags, memory effects and outputs. **No firmware implementation required.**
 
-Draw distinct physical-signal, peripheral-register and CPU/SRAM/application flows as applicable. Label every register, data direction and byte transfer. Do not invent linker-assigned SRAM addresses.
+## 5. Conceptual questions
+1. What happens in hardware without CPU intervention?
+2. Which registers/flags govern this operation?
+3. What bytes or values move, and when?
+4. How would an error in timing, electrical characteristics or configuration change the result?
+5. Where might this behavior appear within FIELDLINK?
 
-## 5. Laboratory implementation
-Implement software debounce and an edge-counting state machine.
+## 6. Teach-back
+Explain the complete mechanism to another engineering student, draw a labeled diagram, solve one example, and analyze one code snippet. Link FIELDLINK evidence as optional real-world context, not as a requirement to complete this theory module.
 
-Start with a minimal verified baseline; implement the targeted feature in original C/C++ and describe hardware-specific configuration. EPL firmware is independent of FIELDLINK firmware.
+- [ ] Explain terms and hardware behavior
+- [ ] Solve a worked example
+- [ ] Draw and explain a datapath/timing diagram
+- [ ] Read and reason about C/C++ code
+- [ ] Teach back accurately
 
-## 6. Test plan and evidence
-Compare noisy/clean counts and latency; intentionally exercise short/long presses.
-
-Document acceptance criteria before running the experiment. Include measured values, raw capture/log locations, failures, corrective actions and limitations.
-
-## 7. Submission / completion deliverables
-State diagram, waveform evidence and pass/fail observations.
-
-### Teach-back prompts
-1. What are the physical inputs and outputs and when do bits/values change?
-2. Which register or memory location receives/transmits the data at each boundary?
-3. What does the CPU perform and what happens autonomously in peripheral hardware?
-4. What behavior would change if a status flag, bit rate, wiring condition or timing assumption were wrong?
-5. How did you demonstrate that your result matches the expected behavior?
-
-### Completion checklist
-- [ ] Pre-lab predictions and datasheet references
-- [ ] Accurate signal and register/memory datapath
-- [ ] Working original code and recorded hardware configuration
-- [ ] Repeatable measurements and failure/negative case
-- [ ] Written teach-back and reflection
-- [ ] Evidence linked; marked completed only after execution
-
-**Do not claim this lab was performed.** This is the proposed assignment for future independent execution.
+**No separate hardware lab, test record, new source code, or instrument capture is required.**
