@@ -86,7 +86,7 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 
 | Stage | Target | Learning/evidence |
 | --- | --- | --- |
-| TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Exact flashed sketch and standalone partial-message test remain open. |
+| TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Original firmware source archived; build settings and standalone partial-message test remain open. |
 | TST-002 (executed 2026-12-16) | Bidirectional LoRa PING/PONG | [100/100 recorded exchanges](systems/communications/tests/TST-002_lora/test_report.md); telemetry, RF configuration archival and range tests outstanding |
 | Later | Integrity, sequence numbers, timeouts, retries | Fault injection, diagnostic counts, limits and recovery |
 | Later | Sensor telemetry into normalized records | Typed values, units/scaling, logs and traceability |
