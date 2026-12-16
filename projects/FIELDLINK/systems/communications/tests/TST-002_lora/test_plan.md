@@ -1,0 +1,87 @@
+# TST-002 — Bidirectional LoRa PING/PONG Test Plan
+
+**Project:** FIELDLINK  
+**Test ID:** TST-002  
+**Status:** Draft — hardware/configuration verification pending; no radio experiment executed  
+**Opened:** 2026-12-15  
+**Related requirements:** SYS-001; supporting COM-001 and COM-002 (wired UART baseline only)
+
+## Purpose
+
+Extend [TST-001 wired UART](../TST-001_uart/test_report.md) to a wireless, bidirectional ground-to-remote link without adding telemetry, robot motion, GUI, diagnostic engine, or unrelated protocol features. Keep the existing newline-delimited `PING` -> `PONG` interaction as an isolated RF baseline.
+
+## Proposed system topology
+
+```text
+Windows PC
+   | USB serial
+Ground USB-to-UART converter (CP2102-class candidate)
+   | TTL UART TX/RX + ground (levels to verify)
+Ground EBYTE E32-900T20D LoRa radio (+ suitable antenna)
+   | configured wireless link
+Remote EBYTE E32-900T20D LoRa radio (+ suitable antenna)
+   | TTL UART TX/RX + ground (levels to verify)
+Remote Arduino Nano
+   | UART command parser
+ PING -> PONG
+```
+
+**Not connected / verified yet.** Ground-side computer needs no extra Arduino in the proposed architecture. USB Nano is permitted for programming/debugging, but test evidence must use the RF link, not the existing direct-USB command path.
+
+## Phase 0 — Equipment and safety gate (do not energize RF yet)
+
+- [ ] Confirm actual inventory: **two** compatible E32-900T20D modules and matching antennas; USB-to-TTL-UART adapter; Arduino Nano; wires; stable radio power; test instruments if needed.
+- [ ] Photograph module labels and determine hardware revisions and matching manufacturer manual for each.
+- [ ] Verify **VCC voltage and peak TX current**, including USB/UART adapter regulator capacity and Nano supply limitations.
+- [ ] Verify **UART logic high limits** for both LoRa RXD and TXD, Nano 5 V UART pins, and selected ground USB-UART adapter. Add a suitable level shifter/divider when justified by the particular revision's specifications; do not infer logic safety from VCC rating.
+- [ ] Verify common ground, crossed TX-to-RX, M0/M1 mode pin states, AUX status behavior, and safe wiring with power OFF.
+- [ ] Fit compatible antennas **before RF transmission**.
+- [ ] Confirm matching RF region/frequency, channel, air rate, UART rate, packet/addressing mode, FEC/power settings and applicable operating constraints. Avoid assuming module defaults match.
+- [ ] Keep transmit power low and test nearby on a bench first; comply with local RF requirements.
+- [ ] Record actual part numbers, board settings, power/wiring, as-installed firmware revisions and test date.
+
+**Reference (manufacturer product description):** https://www.cdebyte.com/products/E32-900T20D/2 . Specifications differ across product revisions; use the datasheet for the exact labels physically supplied.
+
+## Phase 1 — Single-radio UART sanity checks
+
+1. Verify the selected USB-to-UART adapter enumerates in Windows and supports the correct UART electrical levels.
+2. With power and logic levels checked, connect and inspect one radio, including its mode pins and AUX behavior.
+3. Read or record device radio parameters by its documented configuration procedure; do not change settings blindly.
+4. Repeat for the second radio and confirm compatible configurations.
+5. Preserve logs and actual pin map.
+
+## Phase 2 — First wireless message
+
+1. Connect the ground radio to the verified USB-to-UART adapter and the remote radio to the Nano UART (or approved equivalent).
+2. Confirm neither module is transmitting without an antenna and both are in their documented normal operating mode.
+3. Send one newline-terminated `PING` through the **ground radio**, and verify `PONG` returns through **the remote radio** and ground UART.
+4. Reject unknown commands (`PANG` -> `ERR`), then verify a new `PING` succeeds.
+5. Record radio configuration, firmware, port, timestamp, exact data and any errors.
+
+## Phase 3 — Reliability and recovery
+
+1. Automate 100 consecutive `PING` / `PONG` exchanges **over RF**, keeping per-trial results and round-trip timing.
+2. Evaluate connection/reset recovery after power cycling one endpoint at a time, then restoring the configured link.
+3. Record any missing/wrong/timeout replies, and distinguish UART/USB failures from possible RF failures.
+4. Create `test_report.md` only with actually observed results and attach immutable dated raw CSV.
+
+## Proposed acceptance criteria (pending hardware bring-up)
+
+| Requirement | Proposed threshold | Verification |
+| --- | --- | --- |
+| Bidirectional link | `PING\n` through radios yields `PONG\n` back at ground station | End-to-end command/response |
+| Invalid command handling | `PANG\n` must not produce `PONG` | Manual negative check |
+| Repetition | 100 correct responses in 100 complete exchanges at recorded distance/config | Script + raw CSV |
+| Timing | Establish measured round-trip distribution and record outliers; RF timeout threshold TBD before formal test | Host timestamps |
+| Restart recovery | Link responds correctly after endpoint restart and reinitialization | Manual controlled restart |
+| Power/signal compatibility | Supplies and UART levels comply with selected datasheets | Inspection / instrument check |
+
+**Scope boundary:** A successful TST-002 will support a specific LoRa bidirectional-command demonstration, not establish generalized telemetry, full protocol interoperability, radio range guarantees, or all system requirements.
+
+## Learning and architecture decision
+
+TST-001 used Arduino `Serial` abstractions. Before flashing TST-002 firmware, decide whether to retain them for transport isolation or rewrite the Nano UART driver as a focused register-level embedded C learning step. **Do not expand either choice into a larger redesign.**
+
+## Status/history
+
+- 2026-12-15: Draft test plan created. TST-001 previously executed with 100/100 host-logged UART exchanges. No TST-002 radio experiment has been run yet.
