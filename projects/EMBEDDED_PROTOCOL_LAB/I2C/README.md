@@ -1,18 +1,18 @@
-# I2C — Learning Track
+# I2C — Theory Curriculum
 
-**Project:** [Embedded Protocol Lab](../)  
-**Status:** Draft curriculum — awaiting project requirements approval  
-**Module ID convention:** MOD_001 restarts inside each protocol; cite as I2C-MOD-001 across projects.
+**Status:** Draft learning track — requirements pending approval  
+**Companion practical project:** [FIELDLINK](../../FIELDLINK/)
 
-## Why this track exists
-Study signal/protocol theory, register/datapath mechanics, code interpretation, and hardware/software tradeoffs. **FIELDLINK is the practical lab**, with real firmware and hardware verification tracked there.
+## Modules
 
-## Module sequence
-
-| Module | Topic | Theory outcome |
+| Module | Subject | Understanding milestone |
 | --- | --- | --- |
-| [MOD_001](MOD_001/) | I²C Bus, Pull-Ups and Addressed Transactions | Draw START → address/RW → ACK → data → ACK/NACK → STOP; identify rise time and bus idle state. |
-| [MOD_002](MOD_002/) | TWI Registers, State Codes and Memory Flow | Map START, address, write/read and STOP into TWI control/data register actions; track received byte into SRAM. |
-| [MOD_003](MOD_003/) | Register-Level I²C Device Read and Fault Handling | Trace the register-level read sequence and explain NACK, timeout and bus-stuck errors. |
+| [MOD_001](MOD_001/) | I²C Bus, Pull-Ups and Addressed Transactions | Decode START, address, ACK/NACK, data and STOP. |
+| [MOD_002](MOD_002/) | TWI Registers, State Codes and Memory Flow | Trace TWI state transitions and byte movement. |
+| [MOD_003](MOD_003/) | Register-Level I²C Device Read and Fault States | Analyze repeated START, NACK and timeout paths. |
 
-Each module follows the [academic module template](../module_template.md). **All modules are proposed theory lessons, not yet marked complete.** Device-specific register details must be checked against the exact hardware datasheet and revision.
+## Structure
+
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `I2C-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+
+**All lessons currently drafts; none marked complete.**
