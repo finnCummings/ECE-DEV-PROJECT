@@ -7,7 +7,7 @@
 
 Design, build, and verify a **modular communications and diagnostic test platform** that connects independent embedded systems, translates supported protocol data through adapters, normalizes telemetry, diagnoses faults, and preserves test evidence. **UART and bidirectional LoRa are the first learning and verification stages**, not the entire long-term purpose.
 
-FIELDLINK is designed to be **project agnostic**: a TBM, sensor payload, or future engineering system can expose information through a documented adapter without rewriting the central diagnostic logic. MAVLink and Modbus are candidate *future protocol adapters*, not standards we intend to replace.
+FIELDLINK is designed to be **project agnostic**: a sensor payload or future engineering system can expose information through a documented adapter without rewriting the central diagnostic logic. MAVLink and Modbus are candidate *future protocol adapters*, not standards we intend to replace.
 
 ## Engineering objectives
 
@@ -48,7 +48,9 @@ The [requirements](requirements.md) contain proposed **v0.3 additions** for inte
 
 **Remaining TST-001 archival gap:** Verify a fragmented command deliberately without newline and archive an exact copy of the sketch actually flashed; the committed firmware is explicitly labeled reconstructed.
 
-**Next:** Reflect on Arduino serial-library abstractions and select an embedded-C implementation approach before TST-002. Bidirectional LoRa is **not yet demonstrated**. Keep graphical UI work deferred and proposed v0.3 requirements pending review.
+**Next:** Continue TST-002 LoRa bring-up using verified electrical connections and appropriate existing libraries. Deep register-level UART/SPI/I²C work belongs in the separate [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and must not block FIELDLINK milestones. Bidirectional LoRa is **not yet demonstrated**. Keep the graphical UI deferred and proposed v0.3 requirements pending review.
+
+**Hardware development strategy:** Assemble an attractive and serviceable module-based prototype as interfaces are verified, with soldered headers/connectors, accessible test points, good strain relief and a practical enclosure. Begin KiCad schematic capture early based on measured/verified wiring; delay a custom PCB until hardware requirements stabilize. The platform's unique integration, diagnostic and protocol behavior can mature primarily in software, but future electrical and interface constraints still require deliberate design decisions. See the [TST-001 design reflection](systems/communications/tests/TST-001_uart/README.md).
 
 ## Architecture and requirements review (D03)
 
@@ -64,6 +66,7 @@ The logical architecture and proposed v0.3 requirements exist but await owner re
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
 | 5 | Second project-specific adapter and common diagnostic engine | Planned |
 | 6 | Modbus integration, then MAVLink, using established decoders | Future |
-| 7 | Graphical UI, custom PCBs, and optional multi-node support where justified | Deferred |
+| Hardware prototype | Module mounting, soldered connections, labeled wiring, KiCad schematic and enclosure | Planned alongside LoRa bring-up, once electrical interfaces are verified |
+| 7 | Graphical UI, custom PCB revision, and optional multi-node support where justified | Deferred |
 
 Follow the [Engineering Guide](../../ENGINEERING_GUIDE.md) and use the [documentation templates](../../templates/) for records.
