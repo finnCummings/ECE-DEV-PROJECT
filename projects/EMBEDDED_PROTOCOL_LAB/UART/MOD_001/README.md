@@ -1,54 +1,59 @@
 # UART MOD_001 — UART Framing and Electrical Signals
 
-**Status:** Draft teaching plan — not started  
-**Project:** Embedded Protocol Lab  
-**Prerequisite:** Previous module(s) in this track, or equivalent knowledge; verify hardware before wiring.  
-**Academic structure:** [Module template](../../module_template.md)
+**Status:** Draft theory module — not yet completed  
+**Project:** [Embedded Protocol Lab](../../)  
+**Format:** Undergraduate-level theory, worked examples, datapath exercises and teach-back; no independent hardware lab required.  
+**Module guide:** [Theory module template](../../module_template.md)
 
-## 1. Learning objectives
+## 1. Learning outcomes
+
 Explain asynchronous serial, common ground, TX/RX, idle level, baud and 8N1; calculate bit/frame durations and LSB-first order.
 
-## 2. Lecture and pre-lab
-- Review the signal/transaction behavior, timing and required electronics.
-- Identify the relevant C operators, program memory, peripheral registers, hardware flags and datasheet sections before writing code.
-- Calculate expected electrical levels, bytes and timing; document assumptions and predictions.
+By the end of the module, be able to articulate the role of the hardware, predict its data movement, and explain related C/C++ code without relying on a black-box library.
 
-## 3. Hardware and safety
-Nano USB serial and Analog Discovery 3 or other suitable logic capture.
+## 2. Core theory and vocabulary
 
-Record exact device versions, manufacturer reference documentation, supplies, voltage/logic limits, pin mapping and test equipment settings. No unverified electrical connections.
+Study the relevant protocol/electrical behavior, packet or bit timing, peripheral logic, control/status/data registers, memory or interrupt behavior, and C concepts. Read the applicable MCU manufacturer's datasheet chapter and note the device model and revision.
 
-## 4. Datapath and design exercise
-Sketch the waveform for ASCII P at 9600 baud; capture/compare a real transmitted frame.
+**Key distinctions:** wire signal versus protocol meaning; hardware register versus ordinary SRAM; peripheral autonomous action versus CPU instruction; library abstraction versus low-level behavior.
 
-Draw distinct physical-signal, peripheral-register and CPU/SRAM/application flows as applicable. Label every register, data direction and byte transfer. Do not invent linker-assigned SRAM addresses.
+## 3. Worked example (theory only)
 
-## 5. Laboratory implementation
-Sketch the waveform for ASCII P at 9600 baud; capture/compare a real transmitted frame.
+Sketch the waveform for ASCII P at 9600 baud; interpret or sketch/compare a real transmitted frame.
 
-Start with a minimal verified baseline; implement the targeted feature in original C/C++ and describe hardware-specific configuration. EPL firmware is independent of FIELDLINK firmware.
+Work through the expected bits, states, register actions, relevant equations, and memory transfers on paper or in notes. If a real-hardware experiment was previously performed in FIELDLINK, you may use it as an example, but do not need to repeat it to finish this module.
 
-## 6. Test plan and evidence
-Decode a measured UART frame and compare measured bit time with 1/9600 s.
+## 4. Datapath and timing-diagram exercise
 
-Document acceptance criteria before running the experiment. Include measured values, raw capture/log locations, failures, corrective actions and limitations.
+Draw the applicable **physical signals → peripheral hardware/shift logic → data/status/control registers → CPU/interrupt path → SRAM/software buffers → application**. Include the reverse direction if meaningful. Label exact addresses only when supported by a device datasheet or compiled memory map.
 
-## 7. Submission / completion deliverables
-Annotated 8N1 timing diagram, signal capture or clearly marked simulation, written byte decode.
+## 5. C/C++ code-reading and register analysis
 
-### Teach-back prompts
-1. What are the physical inputs and outputs and when do bits/values change?
-2. Which register or memory location receives/transmits the data at each boundary?
-3. What does the CPU perform and what happens autonomously in peripheral hardware?
-4. What behavior would change if a status flag, bit rate, wiring condition or timing assumption were wrong?
-5. How did you demonstrate that your result matches the expected behavior?
+Trace a short example or pseudocode using the protocol's control/status/data registers. Explain bit masks, flags, reads/writes, timeouts or interrupts as applicable. **Running or authoring firmware is optional and not required for EPL completion.**
 
-### Completion checklist
-- [ ] Pre-lab predictions and datasheet references
-- [ ] Accurate signal and register/memory datapath
-- [ ] Working original code and recorded hardware configuration
-- [ ] Repeatable measurements and failure/negative case
-- [ ] Written teach-back and reflection
-- [ ] Evidence linked; marked completed only after execution
+## 6. Concept questions
 
-**Do not claim this lab was performed.** This is the proposed assignment for future independent execution.
+1. What physical event begins and ends a transaction or peripheral operation?
+2. What is handled by dedicated hardware and what must the CPU/software manage?
+3. Which registers and memory locations are involved, and which actions cause data to move?
+4. What would change if timing, flags, addressing, voltage, or configuration were incorrect?
+5. How would this theory appear in a FIELDLINK subsystem?
+
+**Analysis prompt:** Decode a measured UART frame and compare measured bit time with 1/9600 s.
+
+## 7. Teach-back and completion
+
+Explain the complete mechanism step by step as if teaching another EE student. Submit a short original explanation with a timing/datapath diagram and at least one worked reasoning example.
+
+**Suggested theory artifact:** Annotated 8N1 timing diagram, signal interpret or sketch or clearly marked simulation, written byte decode.
+
+### Mastery checklist
+
+- [ ] Explain core concepts and terminology correctly
+- [ ] Solve a worked timing, transaction, register or memory example
+- [ ] Draw and annotate the relevant timing/datapath diagram
+- [ ] Predict a C/C++ or pseudocode snippet's result
+- [ ] Answer concept questions and write a clear teach-back
+- [ ] Optionally link an application in [FIELDLINK](../../../FIELDLINK/)
+
+**Completion status is independent of FIELDLINK's hardware/firmware test results.** No experiment or instrument capture is required for this module.
