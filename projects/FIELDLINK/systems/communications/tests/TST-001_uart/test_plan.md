@@ -2,7 +2,7 @@
 
 **Project:** FIELDLINK  
 **Execution date:** 2026-12-15  
-**Status:** Executed — 100/100 automated exchanges PASS; partial-command check remains undocumented  
+**Status:** CLOSED — 100/100 wired exchanges PASS; partial-command criterion not separately evidenced on TST-001 hardware  
 **Related requirements:** COM-001, COM-002
 
 ## Objective
@@ -38,6 +38,8 @@ Demonstrate that an Arduino Nano remote node can accept newline-delimited comman
 
 Automated timing is round-trip at the Windows host, not independent MCU execution time. The Python test uses `readline().decode(...).strip()`, so it does not independently verify byte-exact response framing. The original operator-uploaded firmware source is now archived; compiled binary, board/processor selection and bootloader settings remain unarchived. All observations and limitations are documented in the linked report.
 
-## Next action
+## Final disposition — historical baseline
 
-Record a separate partial-command test without newline and record board settings and build details if closing every acceptance criterion formally. Then proceed to a separately controlled LoRa TST-002; do not combine these test claims.
+**TST-001 is CLOSED; no rerun is planned.** The partial-message criterion was not separately exercised over wired USB, and board/build settings plus byte-exact framing are not archived. Retain these as evidence limitations rather than active TST-001 work.
+
+On 2026-12-16 the similar parser behavior was verified manually through LoRa during **TST-002** (`PING` without newline → no response; next `PING\\n` → `ERR`; next `PING\\n` → `PONG`). That result is recorded in the [TST-002 report](../TST-002_lora/test_report.md) and must not be relabeled as a TST-001 wired observation.
