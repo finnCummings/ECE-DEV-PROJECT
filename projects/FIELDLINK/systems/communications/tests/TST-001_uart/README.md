@@ -4,7 +4,7 @@
 **Test:** TST-001 — UART PING/PONG  
 **Test date:** 2026-12-15  
 **Reflection recorded:** 2026-12-16  
-**Outcome:** Functional command-response testing successful (100/100 automated exchanges); see the [test report](test_report.md) for exact evidence and unresolved acceptance criteria.
+**Outcome:** CLOSED — wired command-response successful (100/100 automated exchanges); see the [test report](test_report.md) for exact evidence and recorded historical limitations.
 
 ## Why this experiment matters
 
@@ -108,10 +108,10 @@ This is not permission to guess electrical specifications or skip safety checks.
 - [As-executed test plan](test_plan.md) — procedure and criterion-by-criterion status.
 - [Automated test script](test_UART_100.py) — actual user-uploaded Python/pySerial source.
 - [100-trial CSV](tst001_results.csv) — actual user-uploaded results (the host measured response times; these are not bare-MCU execution times).
-- [UART parser firmware](tst001_uart.ino) — **reconstructed** from our discussed, tested implementation, **not an exact archive of the flashed source/binary**.
+- [UART parser firmware](tst001_uart.ino) — **exact operator-supplied original source** (uploaded as `test_UART_100.ino`); compiled binary and board settings not archived.
 - [Early transmit observation](2026-12-15_preliminary_tx_observation.md).
 
-TST-001 produced **100/100 correct PONG responses in one automated run**. This does **not** prove error-free behavior in every environment or validate RF communication. A specific no-newline/fragmented-input test and an exact copy of the flashed sketch remain to be archived before marking every original criterion fully evidenced.
+TST-001 produced **100/100 correct PONG responses in one automated run**. This does **not** prove error-free behavior in every environment or validate RF communication. The original sketch source is now archived. The standalone no-newline criterion was not performed on the wired setup, but a later manual check passed through TST-002 LoRa; this does not alter the wired evidence. **TST-001 is closed without further testing; remaining details are known historical limitations.**
 
 ## Decisions carried into the next milestone
 
