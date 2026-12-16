@@ -59,7 +59,7 @@ The logical architecture and proposed v0.3 requirements exist but await owner re
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Wired UART PING/PONG; test plan, firmware and evidence | Executed; 100/100 logged passes; two evidence/archival details outstanding |
-| 2 | Two-way LoRa PING/PONG over ground/remote transceivers | Planned |
+| 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_plan.md) over ground/remote transceivers | Draft test plan opened; hardware verification pending |
 | 3 | Message integrity, ACKs, timeouts, reliability diagnostics and fault injection | Planned |
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
 | 5 | Second project-specific adapter and common diagnostic engine | Planned |
