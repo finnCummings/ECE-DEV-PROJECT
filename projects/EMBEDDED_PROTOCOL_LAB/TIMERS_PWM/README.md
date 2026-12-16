@@ -1,18 +1,18 @@
-# TIMERS / PWM — Learning Track
+# TIMERS / PWM — Theory Curriculum
 
-**Project:** [Embedded Protocol Lab](../)  
-**Status:** Draft curriculum — awaiting project requirements approval  
-**Module ID convention:** MOD_001 restarts inside each protocol; cite as TIMERS_PWM-MOD-001 across projects.
+**Status:** Draft learning track — requirements pending approval  
+**Companion practical project:** [FIELDLINK](../../FIELDLINK/)
 
-## Why this track exists
-Study signal/protocol theory, register/datapath mechanics, code interpretation, and hardware/software tradeoffs. **FIELDLINK is the practical lab**, with real firmware and hardware verification tracked there.
+## Modules
 
-## Module sequence
-
-| Module | Topic | Theory outcome |
+| Module | Subject | Understanding milestone |
 | --- | --- | --- |
-| [MOD_001](MOD_001/) | Hardware Counters, Prescalers and Compare Matches | Predict a timer interval; configure a timer to trigger a periodic event without delay(). |
-| [MOD_002](MOD_002/) | PWM Generation, Frequency and Duty Cycle | Generate multiple PWM duty cycles and predict signal timing. |
-| [MOD_003](MOD_003/) | Input Capture and Precision Timing | Capture pulse width or frequency using appropriate timer capability and compare against a known reference. |
+| [MOD_001](MOD_001/) | Hardware Counters, Prescalers and Compare Matches | Calculate timers and compare match periods. |
+| [MOD_002](MOD_002/) | PWM Generation, Frequency and Duty Cycle | Derive frequency, duty and resolution. |
+| [MOD_003](MOD_003/) | Input Capture and Precision Timing | Explain capture, overflow and quantization. |
 
-Each module follows the [academic module template](../module_template.md). **All modules are proposed theory lessons, not yet marked complete.** Device-specific register details must be checked against the exact hardware datasheet and revision.
+## Structure
+
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `TIMERS_PWM-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+
+**All lessons currently drafts; none marked complete.**
