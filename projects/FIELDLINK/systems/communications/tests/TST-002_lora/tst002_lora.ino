@@ -1,53 +1,97 @@
 /*
- * FIELDLINK TST-002 remote-node Arduino Nano firmware (RECONSTRUCTION)
- * Reconstructed from the code discussed in project conversation.
- * User reported updating the startup message to lora.println("FIELDLINK READY").
- * Exact uploaded sketch and binary not provided or independently archived.
- */
+ PROJECT: FIELDLINK
+ TEST ID: TST-002
+ TEST: Bidirectional LoRa PING/PONG
+ DEVICE: Arduino Nano - Remote Node
+ 12/16/2026
+*/
+
 #include <SoftwareSerial.h>
 #include <string.h>
 
-const byte LORA_RX = 2;   // Nano D2 <- radio TXD
-const byte LORA_TX = 3;   // Nano D3 -> level divider -> radio RXD
+// LoRa UART connections
+const byte LORA_RX = 2;
+const byte LORA_TX = 3;
+
+// Create a second serial interface
 SoftwareSerial lora(LORA_RX, LORA_TX);
 
-char command[16];
+// Command buffer
+char command[32];
 byte index = 0;
+
+// Parser state
 bool discardingCommand = false;
 
 void setup() {
-    Serial.begin(9600); // USB debugging if attached
-    lora.begin(9600);   // Radio UART: nominal 9600 baud
-    lora.println("FIELDLINK READY"); // User confirmed wireless startup message
+
+    // USB serial for debugging
+    Serial.begin(9600);
+
+    // UART communication with LoRa module
+    lora.begin(9600);
+
+    lora.println("FIELDLINK READY");
 }
 
 void loop() {
+
+    // Check for incoming data from LoRa
     if (lora.available() > 0) {
+
         char receivedCharacter = lora.read();
+
+        // Complete command received
         if (receivedCharacter == '\n') {
+
             if (discardingCommand == false) {
+
                 command[index] = '\0';
+
+                // Display received command on laptop
                 Serial.print("Received: ");
                 Serial.println(command);
+
+                // Compare command
                 if (strcmp(command, "PING") == 0) {
+
                     lora.print("PONG\n");
                     Serial.println("Sent: PONG");
-                } else {
+
+                }
+                else {
+
                     lora.print("ERR\n");
                     Serial.println("Sent: ERR");
+
                 }
             }
+
+            // Prepare for next command
             index = 0;
             discardingCommand = false;
-        } else if (discardingCommand == true) {
-            // Ignore oversized message until delimiter arrives.
-        } else if (index < sizeof(command) - 1) {
+        }
+
+        // Discard invalid oversized command
+        else if (discardingCommand == true) {
+            // Ignore until newline
+        }
+
+        // Store incoming character
+        else if (index < sizeof(command) - 1) {
+
             command[index] = receivedCharacter;
             index++;
-        } else {
+
+        }
+
+        // Buffer overflow protection
+        else {
+
             discardingCommand = true;
             lora.print("ERR\n");
             Serial.println("Error: Command too long");
+
         }
     }
 }
