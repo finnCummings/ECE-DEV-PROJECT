@@ -1,41 +1,51 @@
-# Embedded Protocol Lab — Curriculum Module Template
+# Embedded Protocol Lab — Theory Module Template
 
-**Status:** Template for draft curriculum, not an executed experiment.
+**Status:** Draft curriculum template — awaiting owner approval.
 
-## Academic lab sequence
-1. **Learning outcomes:** observable explain/calculate/diagram/implement/verify abilities; prerequisites and device/model assumptions.
-2. **Lecture / theory:** electrical signals, relevant standards, timing/framing, peripheral architecture, memory-mapped registers, C operations. Cite original datasheet/manual revision for hardware-specific details.
-3. **Pre-lab:** circuit/safety checks; predict signal levels, registers, timing and expected bytes; identify possible failure states.
-4. **Datapath exercise:** annotate pin/physical interface → peripheral shift/data/status/control registers → CPU/interrupt → software SRAM buffer → application. Draw both TX and RX where applicable. Include expected timing diagram and address table.
-5. **Implementation lab:** minimal library-based demonstration when useful; then original register-level code in its own lab firmware; do not modify FIELDLINK's verified baseline.
-6. **Verification:** predeclared acceptance criteria, scope/instrument settings, expected versus actual, raw evidence, uncertainties, failures and retests.
-7. **Post-lab / teach-back:** explain precisely what each register and byte does; answer questions; reflect on tradeoffs and why implementation changed.
+## Purpose
 
-## Recommended folder once executed
+A self-directed, collegiate-level **theory course** to complement, not duplicate, the practical engineering work in [FIELDLINK](../FIELDLINK/). These are learning modules, not separate hardware labs or test plans.
+
+## Standard academic module format
+
+1. **Learning objectives and prerequisites** — what the student should be able to explain, calculate, analyze, and diagram.
+2. **Core theory and vocabulary** — physical layer, timing, framing, register functions, relevant C semantics, hardware/software boundaries, and datasheet references.
+3. **Guided worked example** — solve a representative timing, register, bitmask, transaction, or memory-flow problem step by step.
+4. **Datapath / timing-diagram exercise** — draw signals → peripheral logic/registers → CPU/interrupts → SRAM and software layers; distinguish fixed hardware addresses from compiler-assigned ones.
+5. **Code-reading / pseudocode exercise** — interpret existing C/C++ or datasheet examples and predict behavior; writing code is optional and **not** a completion requirement.
+6. **Knowledge checks** — conceptual questions, calculations, explain-the-bug scenarios, and a brief teach-back written in the student's own words.
+7. **Application link** — identify where the theory appears in FIELDLINK, and link its independent evidence when available; FIELDLINK's verification is not an EPL module test.
+
+## Lean folder model
+
 ```text
-PROTOCOL/MOD_###/
-├── README.md               # approved lab brief + status
-├── notes.md                # original lecture and prelab work
-├── datapath.md             # diagrams and memory-map notes
-├── src/                    # original source code
-├── tests/                  # plan, verification and report
-└── evidence/               # captures, logs, photos, measurements
+PROTOCOL/
+├── README.md
+├── MOD_001/
+│   ├── README.md       # syllabus, lecture, worked examples, checks
+│   └── datapath.md     # optional original diagrams
+└── MOD_002/
+    └── README.md
 ```
-Create optional folders only when real content exists. Keep *test IDs* distinct from *learning module IDs*. Cross-project FIELDLINK baselines may be linked but are not EPL evidence.
 
-## Completion rubric
-- [ ] Explain the physical/protocol behavior and solve one representative timing or data problem.
-- [ ] Draw a correct signal, register and SRAM datapath; label data direction and addresses honestly.
-- [ ] Implement the module objective in original source on actual verified hardware.
-- [ ] Record repeated observation(s), meaningful negative cases and measured-versus-expected results.
-- [ ] Provide a teach-back and reflection that explains design decisions and limitations.
-- [ ] Link code, diagrams and raw evidence; mark **Completed** only after verification.
+A theory module needs no `src/`, `tests/`, `evidence/`, instrument captures, lab reports, or standalone physical experiment. FIELDLINK owns the hardware assembly, firmware development and verification records. Link to its work instead of duplicating evidence.
 
-## Academic inspiration
-Original curriculum design informed by:
-- University of Texas at Austin, Embedded Systems: Shape The World — https://users.ece.utexas.edu/~valvano/edX/syllabus.html
-- University of Toledo EECS 3100 outcomes — https://www.utoledo.edu/engineering/electrical-engineering-computer-science/current-students/syllabi/eecs-3100-microsystems-design.html
-- Iowa State CprE 288 lecture/lab sequence — https://class.ece.iastate.edu/cpre288/lecture.asp
-- UNSW DESN2000 technical labs — https://webcms3.cse.unsw.edu.au/DESN2000/26T2/outline
+## Mastery rubric
 
-Curriculum assignments are original proposals, not university course materials or equivalent university credit.
+- [ ] Define terms and explain causal mechanisms without relying on Arduino-library descriptions alone.
+- [ ] Correctly derive a representative timing, transaction, bitmask, or memory result.
+- [ ] Draw and annotate the relevant timing and register/CPU/SRAM datapath.
+- [ ] Read a short C/C++ snippet and predict hardware or memory consequences.
+- [ ] Complete a teach-back and identify one applicable FIELDLINK example.
+
+Mark modules as **Theory complete** when these criteria are met. FIELDLINK implementation status is tracked separately.
+
+## University inspiration
+
+Original module organization informed by:
+- UT Austin, Embedded Systems: Shape the World — https://users.ece.utexas.edu/~valvano/edX/syllabus.html
+- University of Toledo EECS 3100 learning outcomes — https://www.utoledo.edu/engineering/electrical-engineering-computer-science/current-students/syllabi/eecs-3100-microsystems-design.html
+- Iowa State CprE 288 course/lab sequencing — https://class.ece.iastate.edu/cpre288/lecture.asp
+- UNSW DESN2000 — https://webcms3.cse.unsw.edu.au/DESN2000/26T2/outline
+
+These are curriculum inspirations, not reproduced course material or university credit.
