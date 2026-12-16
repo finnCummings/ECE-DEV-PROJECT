@@ -1,18 +1,18 @@
-# GPIO / INTERRUPTS — Learning Track
+# GPIO / INTERRUPTS — Theory Curriculum
 
-**Project:** [Embedded Protocol Lab](../)  
-**Status:** Draft curriculum — awaiting project requirements approval  
-**Module ID convention:** MOD_001 restarts inside each protocol; cite as GPIO_INTERRUPTS-MOD-001 across projects.
+**Status:** Draft learning track — requirements pending approval  
+**Companion practical project:** [FIELDLINK](../../FIELDLINK/)
 
-## Why this track exists
-Study signal/protocol theory, register/datapath mechanics, code interpretation, and hardware/software tradeoffs. **FIELDLINK is the practical lab**, with real firmware and hardware verification tracked there.
+## Modules
 
-## Module sequence
-
-| Module | Topic | Theory outcome |
+| Module | Subject | Understanding milestone |
 | --- | --- | --- |
-| [MOD_001](MOD_001/) | GPIO Registers and Digital Electrical Behavior | Configure a pin using DDRx/PORTx/PINx and read an input; compare with digitalWrite/digitalRead. |
-| [MOD_002](MOD_002/) | Polling, Debounce and State Machines | Implement software debounce and an edge-counting state machine. |
-| [MOD_003](MOD_003/) | External and Pin-Change Interrupts | Switch from polling to interrupt event count using ISR-safe shared data handling. |
+| [MOD_001](MOD_001/) | GPIO Registers and Digital Electrical Behavior | Explain DDRx/PORTx/PINx and pin state. |
+| [MOD_002](MOD_002/) | Polling, Switch Bounce and State Machines | Analyze debounce, edge sampling and FSMs. |
+| [MOD_003](MOD_003/) | External and Pin-Change Interrupts | Explain event flags, vectors and shared ISR state. |
 
-Each module follows the [academic module template](../module_template.md). **All modules are proposed theory lessons, not yet marked complete.** Device-specific register details must be checked against the exact hardware datasheet and revision.
+## Structure
+
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `GPIO_INTERRUPTS-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+
+**All lessons currently drafts; none marked complete.**
