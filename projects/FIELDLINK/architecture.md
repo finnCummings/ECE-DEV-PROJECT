@@ -86,8 +86,8 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 
 | Stage | Target | Learning/evidence |
 | --- | --- | --- |
-| TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Original firmware source archived; build settings and standalone partial-message test remain open. |
-| TST-002 (executed 2026-12-16) | Bidirectional LoRa PING/PONG | [100/100 recorded exchanges](systems/communications/tests/TST-002_lora/test_report.md); telemetry, RF configuration archival and range tests outstanding |
+| TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Original firmware source archived; historical partial-input and build-metadata limitations documented; **TST-001 CLOSED, no rerun planned**. |
+| TST-002 (executed 2026-12-16) | Bidirectional LoRa PING/PONG | [100/100 recorded exchanges](systems/communications/tests/TST-002_lora/test_report.md), manual no-newline/`ERR`/`PONG` recovery PASS; telemetry, RF parameters and range tests remain outstanding |
 | Later | Integrity, sequence numbers, timeouts, retries | Fault injection, diagnostic counts, limits and recovery |
 | Later | Sensor telemetry into normalized records | Typed values, units/scaling, logs and traceability |
 | Later | Second adapter on same diagnostic core | Modularity/regression verification |
@@ -100,7 +100,7 @@ Work should progress through **define → design → build → test → analyze 
 
 ## Design decisions pending
 
-- Exact two-radio topology and any required microcontroller/gateway at each end
+- Future integration topology beyond the demonstrated CP2102-ground / Nano-remote two-radio PING/PONG baseline
 - EBYTE module compatibility, serial pin voltage, supplies, antenna, and regional frequency compliance
 - Wire framing and error detection for custom messages
 - Normalized-record schema and source-specific adapter API
