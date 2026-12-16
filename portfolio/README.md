@@ -6,6 +6,8 @@ Short, interviewer-friendly engineering case studies will live here. Each one wi
 
 **Second verified milestone:** [FIELDLINK TST-002 LoRa bidirectional PING/PONG](../projects/FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md) — 100/100 measured round trips (mean 482.49 ms) through two radios, plus manually observed reset, invalid-command, and partial-command/recovery behavior; original sources archived; RF parameters and range uncharacterized.
 
+**Third verified functional milestone:** [FIELDLINK TST-003 remote status monitoring](../projects/FIELDLINK/systems/communications/tests/TST-003_status/test_report.md) — operator-reported manual demonstration of a two-state C++ Nano state machine, state-dependent PING response, SET acknowledgments, and Python one-shot READY/STANDBY/NO SIGNAL reporting. Exact firmware and host script archived; no TST-003 repeatability statistics or real hardware-health assessment claimed.
+
 **Future case studies:** extended-range/robustness testing, protocol adapter interoperability and normalized diagnostics, fault injection, closed-loop control and later custom-PCB integration.
 
 A strong case study should show the requirement, design choice, implementation, as-tested configuration, raw evidence, failure investigation, and what changed after testing. The goal is to demonstrate engineering reasoning, embedded C/C++ ability, test methods, and maintainability—not simply a list of features. Existing standards such as MAVLink and Modbus are integration opportunities, not competitors that must be outperformed.
