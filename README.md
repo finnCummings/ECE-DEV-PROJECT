@@ -29,6 +29,7 @@ The engineering cycle here is **define → design → build → test → analyze
 | Project | Objective | Status |
 | --- | --- | --- |
 | **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | v0.3 requirements pending review; wired UART TST-001 tested (100/100); LoRa planned |
+| **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/)** | Independently study UART, SPI, I²C, GPIO/interrupts, timers, ADC, registers, data paths and embedded C using existing FIELDLINK-compatible hardware; keep learning evidence distinct from FIELDLINK feature verification. | Draft requirements pending review |
 | **Miniature TBM** | Explore motor control, navigation, autonomy, fault handling, and maintainability on a small robotic testbed; a potential future integration target for FIELDLINK. | Concept |
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
