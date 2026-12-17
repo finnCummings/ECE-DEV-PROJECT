@@ -1,4 +1,4 @@
-# Embedded Protocol Lab — Theory Module Template
+# Protocol Training — Theory Module Template
 
 **Status:** Approved curriculum template (EPL requirements v0.2, owner approval 2026-12-16).
 

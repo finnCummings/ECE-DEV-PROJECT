@@ -1,6 +1,6 @@
-# Embedded Protocol Lab — Learning Requirements
+# Protocol Training — Learning Requirements
 
-**Project:** Embedded Protocol Lab (EPL)  
+**Project:** Protocol Training (EPL)  
 **Status:** Reviewed — Approved Initial Baseline  
 **Revision:** 0.2 approved (supersedes 0.1 hands-on lab proposal)  
 **Date:** 2026-12-16  

@@ -29,7 +29,7 @@ The engineering cycle here is **define → design → build → test → analyze
 | Project | Objective | Status |
 | --- | --- | --- |
 | **[FIELDLINK](projects/FIELDLINK/)** | Develop a reusable **communications, integration, and diagnostic test platform** that connects diverse embedded devices through protocol adapters, normalizes telemetry, and produces traceable evidence. Begin with wired UART and bidirectional LoRa; evaluate Modbus and MAVLink adapters later. | D03 approved; requirements v0.3 baselined; TST-001 wired UART CLOSED (100/100); TST-002 bidirectional LoRa PING/PONG PASS (100/100); TST-003 wireless status monitoring manual PASS; TST-004 continuous monitoring, power-cycle recovery and startup-event detection manual PASS; TST-005 event-based RF-traffic reduction planned |
-| **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/)** | Study UART, SPI, I²C, GPIO/interrupts, timers, ADC, registers, datapaths, and embedded C through theory modules while FIELDLINK provides the practical implementation and verification. | Theory requirements v0.2 approved; modules underway only when individually completed |
+| **[Protocol Training](projects/PROTOCOL_TRAINING/)** | Study UART, SPI, I²C, GPIO/interrupts, timers, ADC, registers, datapaths, and embedded C through theory modules while FIELDLINK provides the practical implementation and verification. | Theory requirements v0.2 approved; modules underway only when individually completed |
 | **[Embedded C](projects/EMBEDDED_C/)** | Prepare for ECE 306 through C exercises and bench testing of MSP430FR2355 peripherals, motor control and communications. | TST-001 planned |
 | **[ESP32 Xbox Controller](projects/ESP32_XBOX_CONTROLLER/)** | Develop a reusable ESP32-S3 controller using retained Xbox input hardware, offline Wi-Fi, Bluetooth LE and USB configuration, with antenna diversity evaluation and a custom replacement PCB. | Requirements v0.1 draft — pending review; no tests executed |
 
@@ -55,7 +55,7 @@ A graphical ground-station UI is **deferred** until the communications and diagn
 6. **TST-005 (planned):** [Event-based status and low-rate liveness polling](projects/FIELDLINK/systems/communications/tests/TST-005_event_status/test_plan.md) to actually reduce redundant LoRa messages; no test results yet.
 7. Defer packet-integrity guarantees, normalized records, additional adapters and GUI until corresponding foundations and requirements are ready.
 
-FIELDLINK prioritizes a working, modular, attractive hardware prototype during the current development phase; low-level protocol learning proceeds independently in [Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/). Physical design can begin with tested modules and schematics before custom PCB requirements are finalized.
+FIELDLINK prioritizes a working, modular, attractive hardware prototype during the current development phase; low-level protocol learning proceeds independently in [Protocol Training](projects/PROTOCOL_TRAINING/). Physical design can begin with tested modules and schematics before custom PCB requirements are finalized.
 
 See the [FIELDLINK architecture](projects/FIELDLINK/architecture.md), [Engineering Guide](ENGINEERING_GUIDE.md), and [documentation templates](templates/).
 

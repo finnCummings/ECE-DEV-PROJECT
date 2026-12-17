@@ -45,7 +45,7 @@ Creating the initial project overview and requirements draft is permitted before
 The workspace has two complementary but **independent** projects:
 
 - **[FIELDLINK](projects/FIELDLINK/):** Deliver a functioning, tested, modular communications and diagnostics platform at a motivating pace. Using validated development boards, manufacturer modules, reliable libraries, and existing protocols is an intentional engineering choice rather than a shortcut to conceal.
-- **[Embedded Protocol Lab](projects/EMBEDDED_PROTOCOL_LAB/):** Study how peripherals and protocols operate through theory modules: electrical signals, framing, memory-mapped registers, SRAM, interrupts, low-level C/C++ code reading, worked problems, and teach-back datapath diagrams. **FIELDLINK provides the physical labs and practical verification.** Proposed requirements remain pending owner review.
+- **[Protocol Training](projects/PROTOCOL_TRAINING/):** Study how peripherals and protocols operate through theory modules: electrical signals, framing, memory-mapped registers, SRAM, interrupts, low-level C/C++ code reading, worked problems, and teach-back datapath diagrams. **FIELDLINK provides the physical labs and practical verification.** Proposed requirements remain pending owner review.
 
 EPL modules are assessed by conceptual explanation, calculations, diagrams and C/C++ reasoning; they do not require a standalone hardware experiment, firmware or measurement report. FIELDLINK owns hardware builds, source code, tests and physical evidence. A passing FIELDLINK test may be linked as a practical example but does not automatically complete a theory module. If a new low-level driver is developed for FIELDLINK, treat it as a tested design change against the existing baseline.
 

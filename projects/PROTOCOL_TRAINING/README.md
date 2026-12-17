@@ -1,4 +1,4 @@
-# Embedded Protocol Lab (EPL)
+# Protocol Training (EPL)
 
 **Status:** Approved theory curriculum (requirements v0.2); module lessons not yet completed  
 **Parent workspace:** [ECE Development Project](../../README.md)  
@@ -13,7 +13,7 @@ The projects have different completion criteria: EPL modules are completed throu
 ## Curriculum organization
 
 ```text
-EMBEDDED_PROTOCOL_LAB/
+PROTOCOL_TRAINING/
 ├── README.md
 ├── requirements.md
 ├── module_template.md
