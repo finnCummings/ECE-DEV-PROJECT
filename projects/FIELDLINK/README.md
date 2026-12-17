@@ -62,7 +62,7 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 ## Informal application demonstrations
 
-**[Two-wheel robot](applications/two_wheel_robot/)** — operator-reported working LoRa control of a two-motor L298N chassis, with timed directional commands, READY/STANDBY motor gating, and automatic movement sequence. This is an **informal FIELDLINK application**, not an approved TST-004 or additional formal verification. [Exact operator-uploaded Nano firmware](applications/two_wheel_robot/motor_ctrl.ino) is archived; electrical limits and wireless-loss failsafe behavior are not validated.
+**[Two-wheel robot](../EMBEDDED_C/applications/two_wheel_robot/)** — operator-reported working LoRa control of a two-motor L298N chassis, with timed directional commands, READY/STANDBY motor gating, and automatic movement sequence. This is an **Embedded C application** using FIELDLINK for wireless commands and telemetry. The demonstration is separate from formal FIELDLINK tests. [Exact operator-uploaded Nano firmware](../EMBEDDED_C/applications/two_wheel_robot/motor_ctrl.ino) is archived; electrical limits and wireless-loss failsafe behavior are not validated.
 
 ## Architecture and requirements review (D03)
 

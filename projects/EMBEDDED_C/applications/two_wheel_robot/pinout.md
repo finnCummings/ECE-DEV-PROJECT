@@ -1,6 +1,6 @@
 # Two-Wheel Robot — Arduino Nano / FIELDLINK Pinout
 
-**Application:** Informal FIELDLINK two-wheel robot (not an approved FIELDLINK test)  
+**Application:** Embedded C two-wheel robot using FIELDLINK for wireless communication  
 **Recorded:** 2026-12-16  
 **Sources:** Operator-confirmed wiring decisions in project conversation and [uploaded `motor_ctrl.ino`](motor_ctrl.ino). Motor firmware pins are verifiable in the source; the EBYTE AUX connection at D4 is reported by the operator, not used by the current sketch.
 

@@ -2,6 +2,10 @@
 
 I’m preparing for ECE 306 by writing C on my computer, then configuring MSP430FR2355 peripherals directly and verifying their behavior with an Analog Discovery 3.
 
+## [Two-wheel robot](applications/two_wheel_robot/)
+
+The robot is the hardware platform for motor control, PWM, sensor filtering and line following. Preserve the [Arduino baseline](applications/two_wheel_robot/motor_ctrl.ino) while developing register-level C firmware. [FIELDLINK](../FIELDLINK/) provides wireless commands and telemetry. The existing demonstration is operator-reported. Formal tests remain planned.
+
 ## Planned experiments
 
 Test IDs are local to Embedded C. All experiments are planned.

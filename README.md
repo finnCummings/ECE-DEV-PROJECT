@@ -34,7 +34,7 @@ The engineering cycle here is **define → design → build → test → analyze
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
 
-**Informal FIELDLINK application:** [Two-wheel robot](projects/FIELDLINK/applications/two_wheel_robot/) — operator-reported working LoRa timed motor commands and READY/STANDBY integration. This application is separate from formal FIELDLINK tests; [original Nano firmware](projects/FIELDLINK/applications/two_wheel_robot/motor_ctrl.ino) is archived.
+**Embedded C application using FIELDLINK:** [Two-wheel robot](projects/EMBEDDED_C/applications/two_wheel_robot/) — operator-reported working LoRa timed motor commands and READY/STANDBY integration. This application is separate from formal FIELDLINK tests; [original Nano firmware](projects/EMBEDDED_C/applications/two_wheel_robot/motor_ctrl.ino) is archived.
 
 ## FIELDLINK: Why Build It?
 

@@ -1,10 +1,12 @@
-# Two-Wheel Robot — FIELDLINK Application Demonstration
+# Two-Wheel Robot — Embedded C
 
 **Type:** Informal application / learning prototype (not an approved FIELDLINK verification test)  
 **First demonstrated:** 2026-12-16  
 **Reported status:** Working according to operator; **original uploaded Nano firmware archived**.
 
 ## Purpose
+
+Embedded C owns the chassis, motor firmware, sensing and control. [FIELDLINK](../../../FIELDLINK/) provides LoRa transport, command delivery and telemetry. The Arduino sketch is the baseline for future C development.
 
 Demonstrate use of the existing FIELDLINK LoRa command path to control an independent application: a small two-wheel-drive robot through an L298N dual H-bridge motor driver. This application reuses the wireless communications foundation rather than changing the established TST-001–TST-003 results.
 
@@ -60,4 +62,4 @@ The movement durations implement **open-loop motor timing**, not measured distan
 
 ## Relationship to FIELDLINK
 
-This is an **application demonstration**, not `TST-004` and not part of the formal verified test sequence. It does not alter [TST-001](../../systems/communications/tests/TST-001_uart/test_report.md), [TST-002](../../systems/communications/tests/TST-002_lora/test_report.md), or [TST-003](../../systems/communications/tests/TST-003_status/test_report.md).
+This is an **application demonstration**, not `TST-004` and not part of the formal verified test sequence. It does not alter [TST-001](../../../FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md), [TST-002](../../../FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md), or [TST-003](../../../FIELDLINK/systems/communications/tests/TST-003_status/test_report.md).
