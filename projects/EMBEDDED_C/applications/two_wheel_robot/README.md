@@ -57,9 +57,9 @@ The movement durations implement **open-loop motor timing**, not measured distan
 
 - **Original operator-uploaded Nano firmware:** [motor_ctrl.ino](motor_ctrl.ino) — preserved byte-for-byte as supplied (302 lines; SHA-256 `ed7e1e628a81daa0bc4c037c9609460ca88cc8f0acfb9d7bdd1f6bad3eb48464`). The source implements the described nonblocking startup, READY/STANDBY behavior, timed commands and LoRa replies. Its correctness was reported by the operator; it was not independently compiled or regression-tested in this documentation update.
 - Ground-side interactive control script: not archived for this application.
-- Images/video: not yet archived.
 - Wiring diagram: above is a record of discussed connections; not a measured or certified schematic.
 
-## Relationship to FIELDLINK
+## Project photos
 
-This is an **application demonstration**, not `TST-004` and not part of the formal verified test sequence. It does not alter [TST-001](../../../FIELDLINK/systems/communications/tests/TST-001_uart/test_report.md), [TST-002](../../../FIELDLINK/systems/communications/tests/TST-002_lora/test_report.md), or [TST-003](../../../FIELDLINK/systems/communications/tests/TST-003_status/test_report.md).
+- [Arduino Nano and LoRa bench setup](photos/bench.jpg)
+- [Two-wheel chassis, motors and L298N driver](photos/chassis.jpg)
