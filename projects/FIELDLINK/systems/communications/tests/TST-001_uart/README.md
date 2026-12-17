@@ -90,7 +90,7 @@ TST-001 showed us two things at once:
 Rather than either avoiding abstraction forever or stopping FIELDLINK progress until every low-level concept is mastered, we chose **two independent, parallel projects**:
 
 - **FIELDLINK:** concentrate on delivering a working, verifiable communications platform, making practical use of common industry-standard modules and reliable libraries where appropriate.
-- **[Embedded Protocol Lab](../../../../../EMBEDDED_PROTOCOL_LAB/):** use compatible hardware for dedicated study of UART, SPI, I²C, GPIO, timers, ADC, polling, interrupts, peripheral registers, memory paths, and custom drivers, with original code and teach-back datapath diagrams.
+- **[Protocol Training](../../../../../PROTOCOL_TRAINING/):** use compatible hardware for dedicated study of UART, SPI, I²C, GPIO, timers, ADC, polling, interrupts, peripheral registers, memory paths, and custom drivers, with original code and teach-back datapath diagrams.
 
 These projects share **equipment and lessons**, not automatic verification claims. A custom low-level driver is not adopted into FIELDLINK without testing it against an existing working baseline.
 
@@ -118,7 +118,7 @@ TST-001 produced **100/100 correct PONG responses in one automated run**. This d
 - Start [TST-002 bidirectional LoRa](../TST-002_lora/test_plan.md) from the verified wired UART baseline.
 - Keep a small, visible sequence of physical milestones and explicit electrical verification gates.
 - Progress soldering, module mounting and KiCad schematic work as soon as tested circuits justify it.
-- Use [Embedded Protocol Lab](../../../../../EMBEDDED_PROTOCOL_LAB/) to revisit and reimplement the hidden hardware mechanisms, without blocking FIELDLINK.
+- Use [Protocol Training](../../../../../PROTOCOL_TRAINING/) to revisit and reimplement the hidden hardware mechanisms, without blocking FIELDLINK.
 - Continue recording **what changed, why, the tradeoffs, and measured outcomes**, not just source code that happens to compile.
 
 > **Engineering reflection:** A successful prototype is the beginning of understanding, not the end. We can keep building toward a useful system while investigating the hardware underneath it in focused, independently testable experiments.

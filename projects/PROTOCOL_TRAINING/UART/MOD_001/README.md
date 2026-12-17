@@ -1,7 +1,7 @@
 # UART MOD_001 — UART Framing and Electrical Signals
 
 **Status:** Draft theory module — not yet completed  
-**Project:** [Embedded Protocol Lab](../../)  
+**Project:** [Protocol Training](../../)  
 **Format:** Undergraduate-level theory, worked examples, datapath exercises and teach-back; no independent hardware lab required.  
 **Module guide:** [Theory module template](../../module_template.md)
 
@@ -29,7 +29,7 @@ Draw the applicable **physical signals → peripheral hardware/shift logic → d
 
 ## 5. C/C++ code-reading and register analysis
 
-Trace a short example or pseudocode using the protocol's control/status/data registers. Explain bit masks, flags, reads/writes, timeouts or interrupts as applicable. **Running or authoring firmware is optional and not required for EPL completion.**
+Trace a short example or pseudocode using the protocol's control/status/data registers. Explain bit masks, flags, reads/writes, timeouts or interrupts as applicable. **Running or authoring firmware is optional and not required for Protocol Training completion.**
 
 ## 6. Concept questions
 

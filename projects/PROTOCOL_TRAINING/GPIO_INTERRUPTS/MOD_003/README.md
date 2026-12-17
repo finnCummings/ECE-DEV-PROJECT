@@ -1,7 +1,7 @@
 # GPIO_INTERRUPTS MOD_003 — External and Pin-Change Interrupts
 
 **Status:** Draft theory module — not completed  
-**Project:** [Embedded Protocol Lab](../../)  
+**Project:** [Protocol Training](../../)  
 **Format:** Undergraduate-level theory only; **FIELDLINK is the practical lab**.  
 **Reference:** [Theory module template](../../module_template.md)
 

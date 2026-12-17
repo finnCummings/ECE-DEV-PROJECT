@@ -1,4 +1,4 @@
-# Protocol Training (EPL)
+# Protocol Training
 
 **Status:** Approved theory curriculum (requirements v0.2); module lessons not yet completed  
 **Parent workspace:** [ECE Development Project](../../README.md)  
@@ -6,9 +6,9 @@
 
 ## Purpose
 
-Learn *why and how* embedded communication and microcontroller peripherals function through undergraduate-level lessons, diagrams, datasheet interpretation, worked calculations and teach-back questions. **EPL is theory-focused. FIELDLINK is the practical laboratory** where engineering hardware, soldering, firmware, KiCad and verification actually happen.
+Learn *why and how* embedded communication and microcontroller peripherals function through undergraduate-level lessons, diagrams, datasheet interpretation, worked calculations and teach-back questions. **Protocol Training is theory-focused. FIELDLINK is the practical laboratory** where engineering hardware, soldering, firmware, KiCad and verification actually happen.
 
-The projects have different completion criteria: EPL modules are completed through understanding; FIELDLINK milestones are completed through tested functionality.
+The projects have different completion criteria: Protocol Training modules are completed through understanding; FIELDLINK milestones are completed through tested functionality.
 
 ## Curriculum organization
 

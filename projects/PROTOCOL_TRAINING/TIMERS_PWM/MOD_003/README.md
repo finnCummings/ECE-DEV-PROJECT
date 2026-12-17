@@ -1,7 +1,7 @@
 # TIMERS_PWM MOD_003 — Input Capture and Precision Timing
 
 **Status:** Draft theory module — not completed  
-**Project:** [Embedded Protocol Lab](../../)  
+**Project:** [Protocol Training](../../)  
 **Format:** Undergraduate-level theory only; **FIELDLINK is the practical lab**.  
 **Reference:** [Theory module template](../../module_template.md)
 

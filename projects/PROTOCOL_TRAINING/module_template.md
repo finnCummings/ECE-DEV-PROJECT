@@ -1,6 +1,6 @@
 # Protocol Training — Theory Module Template
 
-**Status:** Approved curriculum template (EPL requirements v0.2, owner approval 2026-12-16).
+**Status:** Approved curriculum template (Protocol Training requirements v0.2, owner approval 2026-12-16).
 
 ## Purpose
 
@@ -14,7 +14,7 @@ A self-directed, collegiate-level **theory course** to complement, not duplicate
 4. **Datapath / timing-diagram exercise** — draw signals → peripheral logic/registers → CPU/interrupts → SRAM and software layers; distinguish fixed hardware addresses from compiler-assigned ones.
 5. **Code-reading / pseudocode exercise** — interpret existing C/C++ or datasheet examples and predict behavior; writing code is optional and **not** a completion requirement.
 6. **Knowledge checks** — conceptual questions, calculations, explain-the-bug scenarios, and a brief teach-back written in the student's own words.
-7. **Application link** — identify where the theory appears in FIELDLINK, and link its independent evidence when available; FIELDLINK's verification is not an EPL module test.
+7. **Application link** — identify where the theory appears in FIELDLINK, and link its independent evidence when available; FIELDLINK's verification is not an Protocol Training module test.
 
 ## Lean folder model
 

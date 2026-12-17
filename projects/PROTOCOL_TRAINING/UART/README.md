@@ -14,6 +14,6 @@
 
 ## Structure
 
-Module numbering restarts at `MOD_001` in each protocol; cross-track label `UART-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete EPL theory.
+Module numbering restarts at `MOD_001` in each protocol; cross-track label `UART-MOD-001`. Each follows the [theory module template](../module_template.md): core theory, worked example, datapath and timing diagrams, code reading, concept questions and teach-back. **FIELDLINK owns physical experiments and practical verification.** No duplicate hardware labs, firmware, or measurement submissions are required to complete Protocol Training theory.
 
 **All lessons currently drafts; none marked complete.**

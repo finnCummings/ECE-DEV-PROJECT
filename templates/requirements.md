@@ -5,7 +5,7 @@
 **Revision:** 0.1  
 **Date:** YYYY-MM-DD  
 **Author:** [Name]  
-**Related architecture:** [architecture.md](architecture.md)
+**Related architecture:** `architecture.md` (when created)
 
 > Copy this template into the project folder as `requirements.md`. Keep requirement IDs stable and link tests to evidence. See [Engineering Guide](../ENGINEERING_GUIDE.md) when working from the template directory.
 

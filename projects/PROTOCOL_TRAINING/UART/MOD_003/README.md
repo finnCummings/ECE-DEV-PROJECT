@@ -14,7 +14,7 @@ Explain the electrical signals and protocol operations, frame/transaction or reg
 
 ## Worked example
 
-Analyze this scenario **on paper, without a separate lab**: Calculate baud-divider setting; implement one-byte TX/RX then a bounded PING/PONG variant in an EPL-only firmware revision.
+Analyze this scenario **on paper, without a separate lab**: Calculate baud-divider setting; implement one-byte TX/RX then a bounded PING/PONG variant in an Protocol Training-only firmware revision.
 
 Trace the expected states, bits, addresses, flags and software effects step by step. Note what a library call hides.
 

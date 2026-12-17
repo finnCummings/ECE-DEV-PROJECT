@@ -1,7 +1,7 @@
 # I2C MOD_003 — Register-Level I²C Device Reads and Fault States
 
 **Status:** Draft theory module — not completed  
-**Project:** [Embedded Protocol Lab](../../)  
+**Project:** [Protocol Training](../../)  
 **Format:** Undergraduate-level theory only; **FIELDLINK is the practical lab**.  
 **Reference:** [Theory module template](../../module_template.md)
 
