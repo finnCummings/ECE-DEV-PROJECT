@@ -89,6 +89,8 @@ Use bounded payloads, explicit schema versioning, defined endianness/scaling, CR
 | TST-001 (executed 2026-12-15) | Wired UART PING/PONG | 100/100 recorded exchanges; manual rejection/recovery; [report](systems/communications/tests/TST-001_uart/test_report.md). Original firmware source archived; historical partial-input and build-metadata limitations documented; **TST-001 CLOSED, no rerun planned**. |
 | TST-002 (executed 2026-12-16) | Bidirectional LoRa PING/PONG | [100/100 recorded exchanges](systems/communications/tests/TST-002_lora/test_report.md), manual no-newline/`ERR`/`PONG` recovery PASS; telemetry, RF parameters and range tests remain outstanding |
 | TST-003 (executed 2026-12-16) | Wireless remote status monitoring | [Manual READY/STANDBY/NO SIGNAL checks](systems/communications/tests/TST-003_status/test_report.md), state-dependent `PING` behavior, original firmware/Python archived; no automated repeatability campaign |
+| TST-004 (executed 2026-12-16) | Continuous polling, change-only console reporting, startup-event recognition | [Manual test report](systems/communications/tests/TST-004_monitoring/test_report.md), operator-confirmed power-loss and restart recovery; exact Python monitor versions archived; no reduced RF traffic |
+| TST-005 (planned) | Event-based state transitions plus lower-rate liveness polling | [Test plan](systems/communications/tests/TST-005_event_status/test_plan.md); no code or verification yet |
 | Later | Integrity, sequence numbers, advanced timeouts and retries | Fault injection, diagnostic counts, limits and recovery |
 | Later | Sensor telemetry into normalized records | Typed values, units/scaling, logs and traceability |
 | Later | Second adapter on same diagnostic core | Modularity/regression verification |
@@ -115,5 +117,7 @@ Work should progress through **define → design → build → test → analyze 
 - [TST-001 UART test plan](systems/communications/tests/TST-001_uart/test_plan.md) and [completed report](systems/communications/tests/TST-001_uart/test_report.md)
 - [TST-002 LoRa test plan](systems/communications/tests/TST-002_lora/test_plan.md), [report](systems/communications/tests/TST-002_lora/test_report.md), and [raw CSV](systems/communications/tests/TST-002_lora/tst002_results.csv)
 - [TST-003 status test plan](systems/communications/tests/TST-003_status/test_plan.md) and [manual report](systems/communications/tests/TST-003_status/test_report.md)
+- [TST-004 continuous status report](systems/communications/tests/TST-004_monitoring/test_report.md) and [FIELDLINK READY convention](systems/communications/tests/TST-004_monitoring/startup_convention.md)
+- [TST-005 planned event-driven monitoring](systems/communications/tests/TST-005_event_status/test_plan.md)
 - Ground-station graphical UI — deferred; subsystem documentation will be added when implementation begins
 - [Repository engineering guide](../../ENGINEERING_GUIDE.md)
