@@ -13,7 +13,7 @@ Extend the one-shot TST-003 `STATUS` query into continuing ground-side monitorin
 
 - [test_monitor.py](test_monitor.py) — **exact uploaded** first version: repeat `STATUS\n` with a 2 s `readline()` timeout and a 1 s sleep after each completed poll; display every result.
 - [test_002_monitor.py](test_002_monitor.py) — **exact uploaded** final version: same polling behavior, with `previousStatus` to display state changes only, and special handling of `FIELDLINK READY` as `EVENT: REMOTE STARTUP`.
-- Remote Nano: operator reflashed with **TST-003-derived firmware** and changed startup announcement to `FIELDLINK READY`. The exact final reflashed `.ino` was not provided. Original TST-003 firmware remains archived separately; see [startup convention](startup_convention.md).
+- Remote Nano: operator clarified the tested firmware was **the TST-003 source with only the startup announcement changed to `FIELDLINK READY`** (LoRa and USB debug prints). This operator-confirmed variant is archived as [tst004_remote.ino](tst004_remote.ino), reconstructed directly from the exact archived TST-003 source using those two string substitutions. It is not a separate byte-for-byte operator upload or captured compiled binary. Original TST-003 firmware remains unchanged; see [startup convention](startup_convention.md).
 - Initial exploration used the separately archived two-wheel robot firmware even though motors were disconnected. Its `FIELDLINK CAR READY` boot message was reported as ERROR by the first monitor; this prompted switching to TST-003-based remote firmware and standardizing the announcement.
 
 ## Results supported by screenshots supplied in conversation
@@ -54,6 +54,6 @@ Monitoring stopped.
 - `NO SIGNAL` means a read timed out. In these operator-controlled trials, power was deliberately removed; in ordinary operation the same symptom could have several causes.
 - `FIELDLINK READY` is a startup event, not a health attestation.
 - No request IDs, freshness checking, CRC, application-level loss accounting, retry/ACK policy, or durable logging. Buffer resets may discard unsolicited events; a delayed response can be misattributed. The startup-event `continue` path skips normal sleep.
-- The operator's changed Nano firmware was not uploaded, so the [startup convention](startup_convention.md) documents the expected modification but is **not** a byte-exact Nano source artifact.
+- The operator confirmed the final Nano logic was otherwise exactly TST-003. [tst004_remote.ino](tst004_remote.ino) is a reproducible **operator-confirmed reconstruction** of that variant; it was not independently recovered from a binary or separately uploaded.
 
 **Conclusion:** Initial TST-004 objectives met under operator-reported manual bench conditions. Preserve as a completed functional milestone and address **actual RF traffic minimization** in [TST-005](../TST-005_event_status/test_plan.md).
