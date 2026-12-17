@@ -1,4 +1,4 @@
-# Universal Wireless Controller (UWC)
+# ESP32 Xbox Controller
 
 **Status:** Draft — Pending Review  
 **Initiated:** 2026-12-17

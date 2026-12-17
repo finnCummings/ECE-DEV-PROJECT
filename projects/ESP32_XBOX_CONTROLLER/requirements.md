@@ -1,6 +1,6 @@
-# Universal Wireless Controller — System Requirements
+# ESP32 Xbox Controller — System Requirements
 
-**Project:** UWC  
+**Project:** ESP32 Xbox Controller  
 **Document status:** Draft — Pending Review  
 **Revision:** 0.1  
 **Date:** 2026-12-17
@@ -86,4 +86,4 @@ Embedded C, I²C, ADC calibration, USB, IP networking, BLE, RF characterization,
 
 ## 10. References
 - [Engineering Guide](../../ENGINEERING_GUIDE.md)
-- [XBX-NRF repository](https://github.com/zuidec/xbx-nrf) — reference, not an independently validated UWC implementation.
+- [XBX-NRF repository](https://github.com/zuidec/xbx-nrf) — reference, not an independently validated ESP32 Xbox Controller implementation.
