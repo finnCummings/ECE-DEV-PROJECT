@@ -1,6 +1,6 @@
 # FIELDLINK — Modular Communications and Diagnostics Platform
 
-**Status:** D03 approved — architecture and requirements v0.3 baselined; TST-001 closed (100/100 wired), TST-002 100/100 LoRa, TST-003 manual wireless status monitoring PASS; adapter/diagnostics stages planned  
+**Status:** D03 approved — architecture and requirements v0.3 baselined; TST-001 closed (100/100 wired), TST-002 100/100 LoRa, TST-003 manual remote-state monitoring PASS; TST-004 continuous monitoring and reboot recovery manual PASS; TST-005 RF-traffic optimization planned; adapter/diagnostics stages future  
 **Project type:** Reusable embedded communications, interoperability, diagnostics, and test platform
 
 ## Mission
@@ -52,7 +52,11 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 **TST-003 executed (2026-12-16):** [Remote status monitoring report](systems/communications/tests/TST-003_status/test_report.md) — operator-confirmed READY/STANDBY state changes using `SET,STANDBY` and `SET,READY`, READY `PING`→`PONG`, STANDBY `PING`→`PING`, and one-shot Python `STATUS` reporting READY, STANDBY or NO SIGNAL after a two-second timeout. Original [Arduino source](systems/communications/tests/TST-003_status/sysStatus_test.ino) and [Python script](systems/communications/tests/TST-003_status/test_status.py) archived. READY/STANDBY are simulated states; NO SIGNAL is a missing response, not verified power loss. No automated TST-003 reliability campaign.
 
-**Next (future session):** Consider repeated ground-side polling, command-response correlation, and meaningful device-health checks while recording radio configuration; no further TST-003 work was performed in this session. Plan framing/reliability improvements without claiming untested performance. Deep register-level UART/SPI/I²C work belongs in [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and need not block FIELDLINK. Keep the GUI deferred; D03 approval is a scope baseline, not a blanket verification claim.
+**TST-004 executed (2026-12-16; CLOSED):** [Continuous-status test report](systems/communications/tests/TST-004_monitoring/test_report.md) documents repeated READY, deliberate power-off NO SIGNAL, automatic power-restoration recovery, separate STANDBY recognition, change-only console output and standardized `FIELDLINK READY` startup event. Exact [initial monitor](systems/communications/tests/TST-004_monitoring/test_monitor.py) and [change-only monitor](systems/communications/tests/TST-004_monitoring/test_002_monitor.py) uploaded sources archived. No repeated-RF-traffic reduction demonstrated; no exact final Nano firmware upload.
+
+**TST-005 next (planned, not executed):** [Event-driven status reporting with lower-rate liveness polling](systems/communications/tests/TST-005_event_status/test_plan.md). The goal is to reduce redundant RF messages, not merely console printing. Detailed framing, delivery and loss-recovery controls remain future work.
+
+**Next (future session):** Implement and verify TST-005 event-based state transitions while retaining explicit failure detection; record radio settings and any throughput/reliability measurements without claiming untested performance. Deep register-level UART/SPI/I²C work belongs in [Embedded Protocol Lab](../EMBEDDED_PROTOCOL_LAB/) and need not block FIELDLINK. Keep the GUI deferred; D03 approval is a scope baseline, not a blanket verification claim.
 
 **Hardware development strategy:** Assemble an attractive and serviceable module-based prototype as interfaces are verified, with soldered headers/connectors, accessible test points, good strain relief and a practical enclosure. Begin KiCad schematic capture early based on measured/verified wiring; delay a custom PCB until hardware requirements stabilize. The platform's unique integration, diagnostic and protocol behavior can mature primarily in software, but future electrical and interface constraints still require deliberate design decisions. See the [TST-001 design reflection](systems/communications/tests/TST-001_uart/README.md).
 
@@ -71,7 +75,9 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 | 1 | Wired UART PING/PONG; test plan, original firmware and evidence | **CLOSED — 100/100 PASS**; known historical evidence limits documented, no rerun planned |
 | 2 | [Two-way LoRa PING/PONG](systems/communications/tests/TST-002_lora/test_report.md) over ground/remote transceivers | **100/100 PASS**, manual partial-input/recovery PASS; RF characterization and telemetry remain future work |
 | 3 | [TST-003 remote status monitoring](systems/communications/tests/TST-003_status/test_report.md) with state controls, ACK, ground-side timeout display | **PASS — manual functional demonstration**; source archived; no stress/repeatability measurements |
-| Later | Message integrity, sequence IDs, retries, periodic polling, diagnostic logic and fault injection | Planned |
+| 4 | [TST-004 continuous status monitoring](systems/communications/tests/TST-004_monitoring/test_report.md) and startup event identification | **CLOSED — manual functional PASS**, uploaded Python scripts archived; RF poll traffic not reduced |
+| 5 | [TST-005 event-driven status / slower liveness polling](systems/communications/tests/TST-005_event_status/test_plan.md) | **PLANNED — no code tested** |
+| Later | Message integrity, sequence IDs, retries, robust diagnostic logic and fault injection | Planned |
 | 4 | Sensor telemetry, normalization, timestamps/units, and logging | Planned |
 | 5 | Second project-specific adapter and common diagnostic engine | Planned |
 | 6 | Modbus integration, then MAVLink, using established decoders | Future |
