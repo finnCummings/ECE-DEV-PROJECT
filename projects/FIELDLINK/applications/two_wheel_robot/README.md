@@ -2,7 +2,7 @@
 
 **Type:** Informal application / learning prototype (not an approved FIELDLINK verification test)  
 **First demonstrated:** 2026-12-16  
-**Reported status:** Working according to operator; Nano firmware upload **pending**.
+**Reported status:** Working according to operator; **original uploaded Nano firmware archived**.
 
 ## Purpose
 
@@ -22,7 +22,7 @@ Demonstrate use of the existing FIELDLINK LoRa command path to control an indepe
 | --- | --- | --- |
 | D2 | EBYTE radio TXD | SoftwareSerial RX |
 | D3 | EBYTE radio RXD | SoftwareSerial TX (voltage interface per existing FIELDLINK wiring) |
-| D4 | EBYTE AUX | Radio AUX |
+| D4 | EBYTE AUX | Radio AUX connection reported by operator; uploaded sketch does not read AUX |
 | D5 | L298N IN1 | Motor A direction |
 | D6 | L298N IN2 | Motor A direction |
 | D7 | L298N IN3 | Motor B direction |
@@ -49,7 +49,7 @@ The movement durations implement **open-loop motor timing**, not measured distan
 
 ## Source and media status
 
-- **Exact working Nano firmware:** **AWAITING OPERATOR UPLOAD**. No reconstructed source is presented as the exact deployed firmware.
+- **Original operator-uploaded Nano firmware:** [motor_ctrl.ino](motor_ctrl.ino) — preserved byte-for-byte as supplied (302 lines; SHA-256 `ed7e1e628a81daa0bc4c037c9609460ca88cc8f0acfb9d7bdd1f6bad3eb48464`). The source implements the described nonblocking startup, READY/STANDBY behavior, timed commands and LoRa replies. Its correctness was reported by the operator; it was not independently compiled or regression-tested in this documentation update.
 - Ground-side interactive control script: not archived for this application.
 - Images/video: not yet archived.
 - Wiring diagram: above is a record of discussed connections; not a measured or certified schematic.
