@@ -56,6 +56,10 @@ The [requirements](requirements.md) are at **approved v0.3 baseline** following 
 
 **Hardware development strategy:** Assemble an attractive and serviceable module-based prototype as interfaces are verified, with soldered headers/connectors, accessible test points, good strain relief and a practical enclosure. Begin KiCad schematic capture early based on measured/verified wiring; delay a custom PCB until hardware requirements stabilize. The platform's unique integration, diagnostic and protocol behavior can mature primarily in software, but future electrical and interface constraints still require deliberate design decisions. See the [TST-001 design reflection](systems/communications/tests/TST-001_uart/README.md).
 
+## Informal application demonstrations
+
+**[Two-wheel robot](applications/two_wheel_robot/)** — operator-reported working LoRa control of a two-motor L298N chassis, with timed directional commands, READY/STANDBY motor gating, and automatic movement sequence. This is an **informal FIELDLINK application**, not an approved TST-004 or additional formal verification. The exact Nano firmware will be added after the operator provides it; electrical limits and wireless-loss failsafe behavior are not validated.
+
 ## Architecture and requirements review (D03)
 
 **Approved 2026-12-16:** The owner accepted D03's logical architecture and requirements v0.3 as the current design/scope baseline. Detailed electrical interfaces and protocol schemas remain open engineering decisions, and successful wired UART testing alone does **not** verify the wireless end-to-end architecture. TST-002 now verifies a basic bidirectional RF PING/PONG loop, but application telemetry and broader end-to-end requirements still require testing.
