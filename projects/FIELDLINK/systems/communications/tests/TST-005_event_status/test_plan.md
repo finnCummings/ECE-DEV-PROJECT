@@ -1,48 +1,55 @@
-# TST-005 — Event-Driven Status + Low-Rate Liveness Polling
+# TST-005 — Continuous Heartbeat + Event-Driven Status Updates
 
 **Project:** FIELDLINK  
-**Status:** **PLANNED — no code executed or results claimed**  
-**Scope established:** 2026-12-16  
-**Baseline:** [TST-004](../TST-004_monitoring/test_report.md) continuous polling and startup-event recognition.
+**Status:** DESIGN BASELINE AGREED — implementation and testing pending  
+**Decision:** 2026-12-16 — owner rejected five-second-only status polling because silent remote failures would remain undetected too long. Adopt heartbeat + status-update architecture.  
+**Baseline:** [TST-004](../TST-004_monitoring/test_report.md), continuous polling, link-loss/recovery observations, and canonical `FIELDLINK READY` startup announcement.
 
-## Problem
+## Goal and reasoning
 
-TST-004 only suppressed duplicate **console output**. Every completed polling cycle still transmits `STATUS\n` and normally receives a remote reply, even when the state has not changed. This consumes LoRa airtime. Operator objective: **monitor the link and operating state, but minimize redundant RF status traffic while preserving NO SIGNAL detection and state-change reporting**.
+TST-004 only suppressed repeated console output; it did not reduce LoRa request/response frequency. The prior TST-005 proposal of five-second liveness checks was rejected as providing too little supervision of unexpected power loss or firmware malfunction.
 
-## Proposed approach (design proposal, not verified)
+**Keep continuous liveness supervision** through short, correlated heartbeat exchanges; **report state changes as events** rather than continually sending a full status message. Keep periodic state reconciliation to recover from missed events. Event traffic optimization must never eliminate link-loss detection.
 
-- Remote Nano sends a state-change event immediately on transitions to READY or STANDBY, and the standardized `FIELDLINK READY` startup event after initialization.
-- Ground station maintains a last-known state and prints changes only.
-- Keep a **low-rate liveness check** from ground because a powered-off remote cannot report its own loss. For an initial learning prototype, propose `STATUS\n` every **5 s** rather than after every 1 s cycle; use a **2 s response timeout** once queried. Final timeout/interval values require test confirmation and should be exposed as constants.
-- If a liveness query times out, display NO SIGNAL; when the next valid response arrives, display recovery. Do **not** claim instantaneous detection. In the worst case it takes roughly one poll interval + serial timeout to recognize loss, excluding radio/host variation.
-- Treat startup announcements and status changes as separate event classes. In the longer term, use sequence IDs and ACK/retries for events; otherwise a lost RF event may leave the displayed state stale until a successful poll.
+## Candidate message format (not implemented)
 
-## Candidate wire messages
-
-| Source | Message | Meaning |
+| Source | Message | Purpose |
 | --- | --- | --- |
-| Remote | `FIELDLINK READY\n` | Startup event, not an operating-state diagnosis |
-| Remote | `STATE,READY\n` | Proposed unsolicited READY transition event |
-| Remote | `STATE,STANDBY\n` | Proposed unsolicited STANDBY transition event |
-| Ground | `STATUS\n` | Low-rate liveness/status request |
-| Remote | `READY\n` or `STANDBY\n` | Reply to STATUS |
-| Ground | NO SIGNAL (local UI only) | No expected reply before timeout |
+| Ground | `HB,<seq>\n` | Heartbeat request; sequence ID for matching |
+| Remote | `ACK,<seq>\n` | Heartbeat response that matches the current request |
+| Remote | `STATE,READY\n` | Operating state transitioned to READY |
+| Remote | `STATE,STANDBY\n` | Operating state transitioned to STANDBY |
+| Remote | `FIELDLINK READY\n` | Canonical startup event; not a health test |
+| Ground | `STATUS\n` | Occasional state reconciliation when needed |
+| Remote | `READY\n` / `STANDBY\n` | Current state snapshot for reconciliation |
+| Ground local display | `NO SIGNAL` | Current heartbeat could not be confirmed before deadline |
 
-`STATE,...` is **proposed for TST-005** and is not supported by the TST-003 or two-wheel robot historical source.
+The current TST-003/TST-004 remote firmware does **not** implement the proposed heartbeat sequence format or unsolicited state events. New code must live in separate TST-005 files.
 
-## Initial verification and evidence to collect
+## Initial timing targets for bench characterization
 
-1. Baseline: capture elapsed test duration, ground request count, remote response count, and operator-visible status changes from TST-004 behavior; avoid inventing counters from screenshots.
-2. Implement TST-005 event messages in a **new** Nano firmware file, leaving historical firmware files untouched.
-3. Implement a ground receiver that can accept unsolicited events between poll requests and correlate/handle status replies without mistaking a boot event for a response.
-4. Verify READY→STANDBY→READY as the ground program remains running.
-5. Power off the Nano: show eventual NO SIGNAL despite no shutdown packet.
-6. Restore power: show startup event and restored READY without restarting ground code.
-7. Measure status request/response/event message counts and elapsed test duration and compare RF message traffic against equal-length TST-004 baseline conditions; distinguish **message counts** from actual measured on-air time.
-8. Verify Ctrl+C releases COM4, unexpected messages do not become false states, and no unverified test passes are claimed.
+- Heartbeat start interval: **1 second** (design target, not measured or guaranteed).
+- Heartbeat response timeout: **2 seconds** after a specific request, allowing observed earlier LoRa latency.
+- Because sending one request per second with a 2-second timeout permits overlap, implement **at most one outstanding heartbeat at a time**, or another explicit correlation/state machine, and define scheduling accordingly.
+- For a sequential one-outstanding-request implementation, the maximum idealized power-loss reporting delay is on the order of **heartbeat period + response timeout (around 3 s)**, excluding host/RF delay and scheduling; actual latency must be measured.
+- Choose a reasonable periodic state reconciliation interval **after measuring** link behavior and event reliability; it must correct missed STATE events within a documented bound.
 
-## Important limits
+## Verification (not yet executed)
 
-The initial design is not safety-critical and cannot guarantee event delivery. A missed `STATE,...` event may be corrected only by periodic polling. No RF-airtime or power savings have been established. Proposed event messages and polling behavior require actual software development and test before TST-005 can be marked PASS.
+1. Implement and archive new Nano firmware with `HB,<seq>` parsing, matched `ACK,<seq>` replies, `FIELDLINK READY` boot event, and one `STATE,...` event per genuine READY/STANDBY transition.
+2. Implement Python asynchronous/event-aware receive logic that can distinguish heartbeat replies, unsolicited STATE messages, startup events and errors.
+3. Verify matched sequence IDs and reject stale/mismatched heartbeat replies.
+4. Verify READY → STANDBY → READY under continuous heartbeats; observe state updates without duplicate console messages.
+5. Deliberately power off the remote, measure detection delay, and verify that NO SIGNAL appears even though no shutdown event can be transmitted.
+6. Restore power, verify remote-start event and heartbeat recovery, and reconcile actual state.
+7. Demonstrate recovery from a deliberately missed state-change event via periodic reconciliation.
+8. Count transmitted/received heartbeat and state-event messages; compare under equivalent conditions to a TST-004 run. Distinguish bytes/message counts from actual RF airtime and refrain from claiming savings without evidence.
+9. Preserve raw timestamps, logs, code version, wiring/RF settings, serial port, timeout policy and termination behavior.
 
-**First implementation step:** create a small Nano function that emits `STATE,READY` and `STATE,STANDBY` only when `systemReady` actually changes, then keep periodic ground polling as a separate responsibility. Preserve historical TST-004 results and the `FIELDLINK READY` convention.
+## Boundaries
+
+- Heartbeats confirm **communications responsiveness**, not complete CPU, motor, sensor or electrical health.
+- `NO SIGNAL` is a **ground inference** after a missed expected response, never an event the powered-off remote can transmit.
+- Event messages are not yet guaranteed to arrive; delivery assurance or reconciliation is necessary to avoid stale states.
+- A remote-controlled vehicle also requires a **local motion failsafe**, independent of any ground-station diagnostic status.
+- No TST-005 implementation has run yet, and no new performance claim is made. TST-004 remains CLOSED.
