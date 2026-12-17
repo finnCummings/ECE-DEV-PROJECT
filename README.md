@@ -33,6 +33,8 @@ The engineering cycle here is **define → design → build → test → analyze
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
 
+**Informal FIELDLINK application:** [Two-wheel robot](projects/FIELDLINK/applications/two_wheel_robot/) — operator-reported working LoRa timed motor commands and READY/STANDBY integration. This application is separate from formal FIELDLINK tests; original Nano firmware has not yet been uploaded.
+
 ## FIELDLINK: Why Build It?
 
 Existing protocols such as **MAVLink** and **Modbus** are useful standards, not competitors that FIELDLINK must replace. The long-term goal is to connect supported protocols through **adapters**, preserve source-specific information, and expose a common device-health and diagnostic model for experiments across different projects.
