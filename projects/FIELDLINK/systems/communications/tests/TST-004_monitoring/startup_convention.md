@@ -10,7 +10,7 @@
 
 The startup announcement deliberately has no test identifier. Future FIELDLINK firmware should transmit `FIELDLINK READY` consistently, while diagnostic or debug interfaces may separately record firmware/test identity.
 
-The original historical TST-001 to TST-003 sources are unchanged. TST-004 operator reported reflashing a TST-003-derived sketch with this startup string, but **the exact final reflashed Nano source was not uploaded for TST-004**. The approved change is therefore documented as the following minimum firmware substitution:
+The original historical TST-001 to TST-003 sources are unchanged. The operator confirmed TST-004 Nano code was otherwise the exact TST-003 source, with the startup text changed to `FIELDLINK READY`. The corresponding reproducible source variant is archived as [tst004_remote.ino](tst004_remote.ino), constructed by making only those two substitutions to the archived TST-003 sketch. It is an operator-confirmed reconstruction, not an independently extracted compiled binary or a separately uploaded exact source file. The substitution is:
 
 ```cpp
 // Replace the historical TST-003 startup announcement:
