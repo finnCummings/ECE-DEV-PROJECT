@@ -16,6 +16,10 @@ Demonstrate use of the existing FIELDLINK LoRa command path to control an indepe
 - Motor supply subsequently moved to the unregulated battery branch; 5 V regulated logic supply retained and a common ground used.
 - The regulator current capability, cell ratings/protection, motor ratings and motor operating electrical limits have not been independently verified.
 
+## Pinout and wiring
+
+See the dedicated [Arduino Nano ↔ EBYTE LoRa ↔ L298N pinout](pinout.md) for signal assignments, power connections, and the D4 AUX reservation. The table below is retained as a quick reference.
+
 ## Connections as discussed (verify against actual build)
 
 | Nano | Connected device | Role |
