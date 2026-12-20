@@ -33,6 +33,8 @@ The engineering cycle here is **define → design → build → test → analyze
 | **[Embedded C](projects/EMBEDDED_C/)** | Prepare for ECE 306 through C exercises and bench testing of MSP430FR2355 peripherals, motor control and communications. | TST-001 planned |
 | **[ESP32 Xbox Controller](projects/ESP32_XBOX_CONTROLLER/)** | Develop a reusable ESP32-S3 controller using retained Xbox input hardware, offline Wi-Fi, Bluetooth LE and USB configuration, with antenna diversity evaluation and a custom replacement PCB. | Requirements v0.1 draft — pending review; no tests executed |
 
+| **[ESP32 Bluetooth Audio Receiver](projects/ESP32_BLUETOOTH_AUDIO_RECEIVER/)** | Develop an automatically reconnecting Bluetooth Classic stereo AUX receiver for a JZX100 Mark II, with isolated automotive power and alternator-whine mitigation. | Requirements v0.1 draft — pending review; no tests executed |
+
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
 
 **Embedded C application using FIELDLINK:** [Two-wheel robot](projects/EMBEDDED_C/applications/two_wheel_robot/) — operator-reported working LoRa timed motor commands and READY/STANDBY integration. This application is separate from formal FIELDLINK tests; [original Nano firmware](projects/EMBEDDED_C/applications/two_wheel_robot/motor_ctrl.ino) is archived.
