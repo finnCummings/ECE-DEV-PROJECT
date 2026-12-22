@@ -32,8 +32,8 @@ The engineering cycle here is **define → design → build → test → analyze
 | **[Protocol Training](projects/PROTOCOL_TRAINING/)** | Study UART, SPI, I²C, GPIO/interrupts, timers, ADC, registers, datapaths, and embedded C through theory modules while FIELDLINK provides the practical implementation and verification. | Theory requirements v0.2 approved; modules underway only when individually completed |
 | **[Embedded C](projects/EMBEDDED_C/)** | Prepare for ECE 306 through C exercises and bench testing of MSP430FR2355 peripherals, motor control and communications. | TST-001 planned |
 | **[ESP32 Xbox Controller](projects/ESP32_XBOX_CONTROLLER/)** | Develop a reusable ESP32-S3 controller using retained Xbox input hardware, offline Wi-Fi, Bluetooth LE and USB configuration, with antenna diversity evaluation and a custom replacement PCB. | Requirements v0.1 draft — pending review; no tests executed |
-
 | **[ESP32 Bluetooth Audio Receiver](projects/ESP32_BLUETOOTH_AUDIO_RECEIVER/)** | Develop an automatically reconnecting Bluetooth Classic stereo AUX receiver for a JZX100 Mark II, with isolated automotive power and alternator-whine mitigation. | Requirements v0.1 draft — pending review; no tests executed |
+| **[JZX100 Retractable Dash Display](projects/JZX100_RETRACTABLE_DASH_DISPLAY/)** | Build a motorized hinged LCD gauge display for the JZX100 Mark II with read-only ECU telemetry, optional media metadata, fused power distribution and a dedicated automotive input-protection PCB subproject. | Requirements v0.1 draft — pending review; no tests executed |
 
 The [portfolio](portfolio/) will present compact, evidence-backed case studies linked to actual engineering work—not just project descriptions.
 
